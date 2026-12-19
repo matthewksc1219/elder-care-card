@@ -97,7 +97,18 @@ ok(s.elders[0].name.includes('示範'), 'demo data clearly labelled 示範');
 ok(s.contacts[0].phone === '00000000', 'demo phone is dummy number');
 
 console.log('== offline / privacy / no-ads static checks ==');
-ok(!/https?:\/\//.test(html.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, '')), 'no external http(s) resources in index.html (svg xmlns excepted)');
+// Update-check banner: same-origin version.json only. Strip its block, then
+// verify the rest of the page makes no external requests at all.
+const ucBlock = (html.match(/<!-- update-check:start -->[\s\S]*?<!-- update-check:end -->/) || [''])[0];
+const htmlNoUc = html.replace(/<!-- update-check:start -->[\s\S]*?<!-- update-check:end -->/, '');
+ok(!!ucBlock, 'update-check block present');
+ok(ucBlock.includes('urls.push("version.json")'), 'update-check only queues same-origin version.json');
+ok(!/https?:\/\//.test(ucBlock), 'update-check block has no external http(s) URL');
+ok(!/XMLHttpRequest|sendBeacon/.test(ucBlock), 'update-check block has no XHR/beacon');
+ok((ucBlock.match(/fetch\(/g) || []).length === 1 && ucBlock.includes('fetch(urls[i]'), 'update-check single fetch of queued same-origin version.json');
+ok(!/urls\.push\((?!")/.test(ucBlock) && (ucBlock.match(/urls\.push\(/g) || []).length === 1, 'update-check queues exactly one URL (version.json)');
+ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(htmlNoUc), 'no fetch/XHR/beacon outside update-check block');
+ok(!/https?:\/\//.test(htmlNoUc.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, '')), 'no external http(s) resources in index.html (svg xmlns excepted)');
 ok(!/<script[^>]+src=/.test(html), 'no external scripts');
 ok(!/<link[^>]+rel="stylesheet"/.test(html), 'no external stylesheets');
 ok(!/adsense|googletagmanager|analytics|廣告（示範位）/i.test(html), 'no ads / tracking (sensitive app)');

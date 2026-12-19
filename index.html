@@ -941,7 +941,6 @@ bar.appendChild(head);if(notes)bar.appendChild(body);bar.appendChild(row);docume
 function check(){var freq=ls("_freq")||"daily";if(freq==="off")return;
 var last=+ls("_last")||0,span=freq==="weekly"?7*864e5:864e5;if(Date.now()-last<span)return;
 var urls=[];if(location.protocol==="http:"||location.protocol==="https:")urls.push("version.json");
-if(REMOTE)urls.push("https://raw.githubusercontent.com/"+REPO+"/main/version.json");
 if(!urls.length)return;ls("_last",String(Date.now()));
 (function next(i){if(i>=urls.length)return;fetch(urls[i],{cache:"no-store",credentials:"omit"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(info){
 if(!info||!info.version||cmp(info.version,CUR)<=0)return;
