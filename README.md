@@ -40,3 +40,7 @@ python3 scripts/automate.py    # 一鍵：測試→密鑰掃描→打包 zip＋S
 - 測試報告：`測試報告.md`
 
 狀態：私人試點版，未公開部署、未收款。名稱／商標未查核，公開前須再確認。
+
+## 授權
+
+MIT License 開源，冇廣告版、免費、任何人都可以用。見 [LICENSE](LICENSE)。

@@ -38,3 +38,7 @@ python3 scripts/automate.py
 ```
 See `產品比較.md` for product comparison / name candidates / platform advice, and `測試報告.md` for the test report.
 Status: private pilot, not publicly deployed, no payments. Name/trademark not yet checked.
+
+## License
+
+MIT License — open source, free for anyone to use. See [LICENSE](LICENSE).

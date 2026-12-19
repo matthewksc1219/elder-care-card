@@ -36,3 +36,7 @@ python3 scripts/automate.py
 ```
 产品比较与名称候选见 `產品比較.md`，测试报告见 `測試報告.md`。
 状态：私人试点版，未公开部署、未收款。名称／商标未查核，公开前须再确认。
+
+## 授权
+
+MIT License 开源，免费、任何人都可以用。见 [LICENSE](LICENSE)。
