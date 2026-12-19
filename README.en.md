@@ -1,0 +1,40 @@
+# Elder Med Card — Elder Medication & Appointment Card v1.0.0
+
+Large-print view of "what medicine today, when is the next appointment, who to call in an emergency",
+with a printable fridge card. Single-file offline web tool: no account, no ads, no tracking,
+all data stays on the device and is never uploaded.
+
+> **Important**: reminder/memo only. No medical advice; it cannot check whether a medicine or dose
+> is right. Follow your doctor and pharmacist. If unwell or unsure, contact them, or call 999 in an emergency.
+
+## How to use
+1. Open `index.html` (double-click; no network needed).
+2. Tap "Caregiver settings" and add the elder, medicines (name / dose / time / before-after food /
+   which days / note), appointments (date / hospital / doctor / documents to bring), emergency contacts.
+3. Tap "Back to large-print view" for the elder: today's list with huge "Taken ✓" buttons,
+   appointment countdown, one-tap emergency calling, read-aloud, print A4 / small card.
+4. Want a try first? Tap "Try with demo data" (demo data is not medical advice; clear it any time).
+
+## Features
+- **Simple mode (elder)**: today only, extra-large text and buttons, tick taken (undoable),
+  big appointment countdown, large one-tap call cards, read-aloud, printable fridge card.
+- **Advanced mode (caregiver)**: multiple elders, timetable editing (alternate days / chosen weekdays),
+  appointments, contacts, 5 schedule templates, medicine library, last-14-days history,
+  JSON backup export/import, ICS calendar export.
+- **Trilingual**: Traditional Chinese (HK, default) / Simplified Chinese / English, instant switch, remembered.
+- **Accessibility**: 3 text sizes, high contrast, reduce motion, keyboard support, aria labels, roomy layout.
+- **Privacy**: localStorage only, never uploaded; one-tap clear-all. Sensitive tool — **no ad slots**.
+
+## Honest reminder limits
+Web reminders only fire while this page is open and the device is unlocked (notification + sound).
+They are **less reliable than a native alarm** and **never notify family automatically** about a missed dose.
+For important medicine, also use an alarm clock or pill box, or export the ICS file to the phone calendar.
+
+## Tests
+```bash
+node tests/run-tests.js
+python3 tests/browser_test.py
+python3 scripts/automate.py
+```
+See `產品比較.md` for product comparison / name candidates / platform advice, and `測試報告.md` for the test report.
+Status: private pilot, not publicly deployed, no payments. Name/trademark not yet checked.

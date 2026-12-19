@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安心藥卡 Elder Med Card — 長者覆診食藥大字卡</title>
+<meta name="description" content="大字顯示今日食藥時間、覆診日期同緊急聯絡，可列印貼雪櫃。資料只存本機，唔上傳。只係提醒備忘，唔提供醫療建議，請跟醫生指示。">
+<meta name="theme-color" content="#0b5d54">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b5d54'/%3E%3Crect x='22' y='18' width='56' height='64' rx='8' fill='%23fff8ec'/%3E%3Cpath d='M50 30v28M36 44h28' stroke='%23e07b39' stroke-width='11' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='72' r='5' fill='%230b5d54'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#fdf6e9; --surface:#ffffff; --surface2:#fff3df; --ink:#17332e; --muted:#4c625c;
+  --teal:#0b5d54; --teal-dark:#08463f; --orange:#e07b39; --orange-dark:#b95a1e;
+  --ok:#177245; --ok-bg:#e2f4e7; --warn-bg:#fff0d6; --danger:#b3261e; --line:#e3d5bd;
+  --radius:20px; --scale:1; --shadow:0 6px 24px rgba(23,51,46,.10);
+}
+*{box-sizing:border-box}
+html{font-size:calc(19px * var(--scale))}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang HK","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.55;-webkit-text-size-adjust:100%}
+body.contrast{--bg:#000;--surface:#000;--surface2:#111;--ink:#fff;--muted:#f2f2f2;--teal:#00e5c7;--teal-dark:#00e5c7;--orange:#ffb74d;--orange-dark:#ffb74d;--ok:#69f0ae;--ok-bg:#00331a;--warn-bg:#332200;--danger:#ff8a80;--line:#fff;--shadow:none}
+body.contrast .card,body.contrast button,body.contrast input,body.contrast select,body.contrast textarea{border:2px solid #fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.reduce-motion *{animation:none!important;transition:none!important}
+:focus-visible{outline:4px solid var(--orange);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--teal);color:#fff;padding:14px 20px;font-size:1.1rem;z-index:50}
+.skip:focus{left:12px;top:12px}
+.wrap{max-width:1020px;margin:0 auto;padding:20px 18px 64px}
+header.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:14px 0 8px}
+.brand{display:flex;gap:16px;align-items:center;min-width:260px}
+.brand svg{width:64px;height:64px;flex:none}
+.brand h1{font-size:1.65rem;margin:0;line-height:1.2;color:var(--teal-dark)}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.controls .group{display:flex;gap:6px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px}
+.controls .group span{font-size:.85rem;color:var(--muted);padding:0 4px 0 10px}
+button{font:inherit;cursor:pointer;border-radius:14px;border:2px solid var(--teal);background:var(--surface);color:var(--teal-dark);
+  padding:12px 20px;font-weight:700;min-height:56px;transition:transform .12s ease,background .12s ease}
+button:hover{background:var(--surface2)}
+button:active{transform:scale(.98)}
+button.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+body.contrast button.primary{background:#000;color:#00e5c7}
+button.accent{background:var(--orange);border-color:var(--orange);color:#fff}
+body.contrast button.accent{background:#000;color:#ffb74d}
+button.small{min-height:48px;padding:8px 16px;font-size:.95rem}
+button[aria-pressed="true"]{background:var(--teal);color:#fff}
+body.contrast button[aria-pressed="true"]{background:#fff;color:#000}
+button.danger{border-color:var(--danger);color:var(--danger)}
+.hero{background:linear-gradient(135deg,var(--teal),var(--teal-dark));color:#fff;border-radius:26px;
+  padding:30px 30px 26px;margin:18px 0 22px;box-shadow:var(--shadow)}
+body.contrast .hero{background:#000;border:3px solid #fff}
+.hero .date{font-size:1.35rem;opacity:.95}
+.hero .who{font-size:2.5rem;font-weight:900;line-height:1.15;margin:4px 0}
+.hero .summary{font-size:1.25rem}
+.hero .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.hero button{font-size:1.2rem;padding:16px 26px;min-height:68px}
+.hero button.listen{background:#fff;color:var(--teal-dark);border-color:#fff}
+body.contrast .hero button.listen{background:#000;color:#fff}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:0 0 20px;box-shadow:var(--shadow)}
+.card h2{font-size:1.5rem;margin:0 0 14px;color:var(--teal-dark)}
+.med{display:flex;gap:18px;align-items:center;padding:20px 6px;border-top:2px dashed var(--line)}
+.med:first-of-type{border-top:none}
+.med .time{font-size:2rem;font-weight:900;color:var(--teal-dark);min-width:6.2ch;text-align:center;line-height:1.1}
+.med .time small{display:block;font-size:.9rem;font-weight:700;color:var(--orange-dark)}
+.med .info{flex:1;min-width:0}
+.med .name{font-size:1.7rem;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
+.med .detail{font-size:1.15rem;color:var(--muted);overflow-wrap:anywhere}
+.med.done .name,.med.done .time{text-decoration:line-through;opacity:.55}
+button.taken{font-size:1.35rem;padding:18px 26px;min-height:76px;min-width:168px;border-radius:18px}
+button.taken[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+body.contrast button.taken[aria-pressed="true"]{background:#fff;color:#000}
+.empty{font-size:1.3rem;color:var(--muted);padding:18px 6px}
+.appt .big{font-size:2rem;font-weight:900;line-height:1.3}
+.appt .count{font-size:1.3rem;font-weight:800;color:var(--orange-dark)}
+.appt .detail{font-size:1.2rem;color:var(--muted);overflow-wrap:anywhere}
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+a.call{display:block;text-decoration:none;background:var(--ok-bg);border:3px solid var(--ok);color:var(--ink);
+  border-radius:18px;padding:20px;font-size:1.25rem}
+a.call .cname{font-weight:900;font-size:1.45rem;display:block}
+a.call .cphone{font-size:1.7rem;font-weight:900;letter-spacing:.04em;display:block;margin-top:4px}
+a.call .hint{color:var(--muted);font-size:1rem}
+.notice{background:var(--warn-bg);border:2px solid var(--orange);border-radius:var(--radius);padding:20px 24px;margin:0 0 20px;font-size:1.1rem}
+.notice strong{color:var(--orange-dark)}
+.banner{position:sticky;top:10px;z-index:20;background:var(--orange);color:#fff;border-radius:18px;padding:20px 24px;
+  font-size:1.4rem;font-weight:900;margin:0 0 20px;box-shadow:var(--shadow);display:none}
+body.contrast .banner{background:#000;border:3px solid #ffb74d;color:#ffb74d}
+.banner.show{display:block}
+.banner button{margin-left:14px;background:#fff;color:var(--orange-dark);border-color:#fff}
+details.group{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 18px;box-shadow:var(--shadow)}
+details.group>summary{cursor:pointer;font-size:1.35rem;font-weight:900;color:var(--teal-dark);padding:22px 24px;list-style:none}
+details.group>summary::-webkit-details-marker{display:none}
+details.group>summary::after{content:"＋";float:right;color:var(--orange-dark)}
+details.group[open]>summary::after{content:"－"}
+details.group .body{padding:0 24px 26px}
+form .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+label{display:block;font-weight:800;margin-bottom:6px;font-size:1.02rem}
+input,select,textarea{width:100%;font:inherit;padding:14px 16px;border:2px solid var(--muted);border-radius:12px;
+  background:var(--surface);color:var(--ink);min-height:56px}
+textarea{min-height:84px}
+.days{display:flex;flex-wrap:wrap;gap:8px}
+.days label{display:flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--line);
+  border-radius:999px;padding:10px 16px;margin:0;cursor:pointer}
+.days input{width:auto;min-height:auto;transform:scale(1.5)}
+.form-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.list{margin:18px 0 0;padding:0;list-style:none}
+.list li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  padding:16px 4px;border-top:2px dashed var(--line);font-size:1.08rem}
+.list .main{flex:1;min-width:220px;overflow-wrap:anywhere}
+.list .sub{color:var(--muted);font-size:.98rem}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap}
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.tpl{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.tpl h3{margin:0 0 6px;font-size:1.15rem}
+.tpl p{margin:0 0 14px;color:var(--muted)}
+footer{margin-top:34px;color:var(--muted);font-size:1rem;border-top:2px solid var(--line);padding-top:22px}
+footer .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#printArea{display:none}
+@media (max-width:640px){
+  .wrap{padding:14px 12px 48px}
+  .brand h1{font-size:1.35rem}
+  .hero{padding:24px 20px}
+  .hero .who{font-size:2rem}
+  .med{flex-wrap:wrap}
+  .med .time{min-width:auto;text-align:left}
+  button.taken{width:100%}
+  .card{padding:18px}
+}
+/* ---------- Print: fridge card ---------- */
+@media print{
+  body{background:#fff;color:#000}
+  .wrap,footer{display:none!important}
+  #printArea{display:block;font-family:"Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;color:#000}
+  #printArea h1{font-size:34pt;margin:0 0 4pt}
+  #printArea .pdate{font-size:18pt;margin-bottom:14pt}
+  #printArea table{width:100%;border-collapse:collapse}
+  #printArea th,#printArea td{border:2.5pt solid #000;padding:10pt 12pt;text-align:left;vertical-align:top}
+  #printArea th{font-size:18pt;background:#eee}
+  #printArea td{font-size:22pt;font-weight:700}
+  #printArea td small{display:block;font-size:15pt;font-weight:400}
+  #printArea .psec{font-size:24pt;font-weight:900;margin:20pt 0 8pt}
+  #printArea .pbig{font-size:22pt;line-height:1.5}
+  #printArea .pfoot{margin-top:18pt;font-size:13pt}
+  body.print-card #printArea h1{font-size:24pt}
+  body.print-card #printArea td{font-size:16pt;padding:7pt 9pt}
+  body.print-card #printArea th{font-size:13pt}
+  body.print-card #printArea .psec{font-size:17pt;margin:12pt 0 6pt}
+  body.print-card #printArea .pbig{font-size:15pt}
+  body.print-card #printArea .pdate{font-size:13pt}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">跳去主要內容</a>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b5d54"/><rect x="22" y="18" width="56" height="64" rx="8" fill="#fff8ec"/><path d="M50 30v28M36 44h28" stroke="#e07b39" stroke-width="11" stroke-linecap="round"/><circle cx="50" cy="72" r="5" fill="#0b5d54"/></svg>
+      <div>
+        <h1 data-i18n="appTitle">安心藥卡</h1>
+        <p data-i18n="appSub">今日食咩藥 · 幾時覆診 · 一眼睇晒</p>
+      </div>
+    </div>
+    <div class="controls" role="group" aria-label="Settings">
+      <div class="group" role="group" aria-label="Language">
+        <button type="button" class="small" data-lang="zh-HK" aria-pressed="true">繁體</button>
+        <button type="button" class="small" data-lang="zh-CN" aria-pressed="false">简体</button>
+        <button type="button" class="small" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <div class="group" role="group" aria-label="Font size">
+        <span data-i18n="fontSize">字體</span>
+        <button type="button" class="small" data-font="1" aria-pressed="true">A</button>
+        <button type="button" class="small" data-font="2" aria-pressed="false">A+</button>
+        <button type="button" class="small" data-font="3" aria-pressed="false">A++</button>
+      </div>
+      <button type="button" class="small" id="contrastBtn" aria-pressed="false" data-i18n="contrast">高對比</button>
+      <button type="button" class="small" id="motionBtn" aria-pressed="false" data-i18n="reduceMotion">減少動畫</button>
+      <button type="button" class="small primary" id="modeBtn" aria-pressed="false" data-i18n="toAdvanced">照顧者設定</button>
+    </div>
+  </header>
+
+  <div class="banner" id="reminderBanner" role="alert"></div>
+
+  <main id="main">
+    <!-- ===== Simple mode: today only ===== -->
+    <section id="simpleView" aria-label="Today">
+      <div class="hero">
+        <div class="date" id="heroDate"></div>
+        <div class="who" id="heroWho"></div>
+        <div class="summary" id="heroSummary" aria-live="polite"></div>
+        <div class="row">
+          <button type="button" class="listen" id="listenBtn" data-i18n="listen">🔊 聽今日安排</button>
+          <button type="button" id="printA4Btn" data-i18n="printA4">🖨 列印大字卡（A4）</button>
+          <button type="button" id="printCardBtn" data-i18n="printCard">🖨 列印卡片版</button>
+        </div>
+      </div>
+
+      <div id="elderPicker"></div>
+      <div class="card">
+        <h2 data-i18n="todayMeds">今日食藥</h2>
+        <div id="todayList"></div>
+      </div>
+      <div class="card appt">
+        <h2 data-i18n="nextAppt">下次覆診</h2>
+        <div id="apptBox"></div>
+      </div>
+      <div class="card">
+        <h2 data-i18n="emergency">緊急聯絡（撳一下打電話）</h2>
+        <div class="contacts" id="contactBox"></div>
+      </div>
+      <div class="notice" id="reminderNotice"></div>
+    </section>
+
+    <!-- ===== Advanced mode: caregiver ===== -->
+    <section id="advancedView" hidden aria-label="Caregiver settings">
+      <div class="notice"><strong data-i18n="caregiverTitle">照顧者設定</strong><br><span data-i18n="caregiverHint">喺度幫長者填藥物、覆診同聯絡人；填完撳「返去大字版」，長者只會睇到今日安排。所有資料只存喺呢部裝置，唔會上傳。</span></div>
+      <div id="advancedBody"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong data-i18n="disclaimerTitle">重要說明：</strong><span data-i18n="disclaimer">呢個工具只係提醒同備忘，唔提供醫療建議，唔會判斷藥物啱唔啱、劑量啱唔啱。請跟醫生同藥劑師指示食藥；有唔舒服或疑問，請聯絡醫生、藥劑師或致電 999（緊急）。</span></p>
+    <p data-i18n="privacy">私隱：所有資料只存喺你部裝置（瀏覽器 localStorage），唔上傳、唔追蹤、無廣告。匯出檔案包含健康資料，請小心保管。換裝置或清除瀏覽器資料前，請先備份匯出。</p>
+    <div class="row">
+      <button type="button" class="small danger" id="clearAllBtn" data-i18n="clearAll">一鍵清除所有資料</button>
+      <span id="versionTag">v1.0.0 · ElderMedicationCard</span>
+    </div>
+  </footer>
+</div>
+<div id="printArea" aria-hidden="true"></div>
+<noscript><p style="font-size:1.4rem;padding:24px">呢個工具需要 JavaScript 先用到。This tool needs JavaScript.</p></noscript>
+
+<script id="app">
+'use strict';
+/* ================= i18n ================= */
+const I18N = {
+'zh-HK':{
+ skip:'跳去主要內容',appTitle:'安心藥卡',appSub:'今日食咩藥 · 幾時覆診 · 一眼睇晒',
+ fontSize:'字體',contrast:'高對比',reduceMotion:'減少動畫',toAdvanced:'照顧者設定',toSimple:'返去大字版',
+ listen:'🔊 聽今日安排',printA4:'🖨 列印大字卡（A4）',printCard:'🖨 列印卡片版',
+ todayMeds:'今日食藥',nextAppt:'下次覆診',emergency:'緊急聯絡（撳一下打電話）',
+ disclaimerTitle:'重要說明：',
+ disclaimer:'呢個工具只係提醒同備忘，唔提供醫療建議，唔會判斷藥物啱唔啱、劑量啱唔啱。請跟醫生同藥劑師指示食藥；有唔舒服或疑問，請聯絡醫生、藥劑師或致電 999（緊急）。',
+ privacy:'私隱：所有資料只存喺你部裝置（瀏覽器 localStorage），唔上傳、唔追蹤、無廣告。匯出檔案包含健康資料，請小心保管。換裝置或清除瀏覽器資料前，請先備份匯出。',
+ clearAll:'一鍵清除所有資料',clearConfirm:'真係要清除所有長者、藥物、覆診同紀錄？清除後唔可以復原（除非你有備份）。',
+ cleared:'已清除所有資料。',hello:'你好',todaySummary:(done,total)=> total?`今日要食 ${total} 次藥，已食 ${done} 次。`:'今日未有食藥安排。',
+ noMedsToday:'今日唔使食藥，或者照顧者未設定。',takenBtn:'食咗 ✓',undoBtn:'未食（撳返取消）',
+ mealBefore:'飯前食',mealAfter:'飯後食',mealWith:'跟餐食',mealAny:'唔使跟餐',
+ noAppt:'未有覆診安排。照顧者可以喺「照顧者設定」加入。',apptIn:(d)=> d===0?'就係今日！':d===1?'聽日！':`仲有 ${d} 日`,
+ bring:'要帶：',doctor:'醫生',noContacts:'未有緊急聯絡人。照顧者可以喺「照顧者設定」加入。',
+ tapToCall:'撳一下打電話',whoIs:'而家睇緊邊位長者：',
+ reminderTitle:'提醒（誠實說明）',
+ reminderBody:'網頁提醒只會喺呢一頁開住、裝置無鎖屏嗰陣先響，唔及原生鬧鐘可靠，亦唔會自動通知家人漏服。重要藥物請同時用鬧鐘或藥盒，唔好只靠呢一頁。照顧者可以喺設定入面開提醒，或者匯出 ICS 加入手機日曆。',
+ caregiverTitle:'照顧者設定',
+ caregiverHint:'喺度幫長者填藥物、覆診同聯絡人；填完撳「返去大字版」，長者只會睇到今日安排。所有資料只存喺呢部裝置，唔會上傳。',
+ secElders:'1. 長者',secMeds:'2. 食藥時間表',secAppts:'3. 覆診',secContacts:'4. 緊急聯絡人',
+ secTemplates:'5. 範本同藥物庫',secHistory:'6. 食藥紀錄',secBackup:'7. 備份、匯出同提醒',
+ elderName:'長者稱呼（例如：陳婆婆）',elderNote:'備註（可留空）',addElder:'加入長者',save:'儲存',edit:'修改',del:'刪除',
+ cancelEdit:'取消修改',current:'而家睇緊',switchTo:'轉去睇',delElderConfirm:'刪除呢位長者同佢所有藥物、覆診、聯絡人同紀錄？',
+ needElderFirst:'請先喺上面加入一位長者。',forElder:'幫邊位長者設定：',
+ medName:'藥名（照藥袋寫）',dose:'劑量（例如：1 粒／半粒／5ml）',time:'時間',meal:'飯前定飯後',note:'備註（可留空）',
+ days:'邊幾日食',addMed:'加入藥物',saveMed:'儲存藥物修改',medList:'已設定藥物',
+ apptDate:'覆診日期',apptTime:'時間',hospital:'醫院／診所',doctorName:'醫生（可留空）',bringItems:'要帶文件（例如：身份證、覆診紙、藥袋）',
+ addAppt:'加入覆診',saveAppt:'儲存覆診修改',apptList:'已設定覆診',
+ contactName:'聯絡人稱呼（例如：大女）',phone:'電話號碼',relation:'關係（可留空）',addContact:'加入聯絡人',saveContact:'儲存聯絡人修改',contactList:'已設定聯絡人',
+ tplHint:'範本只係時間安排例子，藥名同劑量要照醫生指示改返啱。唔好照抄範本當醫生指示。',
+ useTpl:'用呢個範本',tplAdded:'已加入範本藥物，請逐隻改返正確藥名同劑量。',
+ historyHint:'最近 14 日紀錄（只記錄有冇撳「食咗」，唔代表真係食咗，請照顧者留意）。',
+ historyEmpty:'未有紀錄。',takenAt:'已撳食咗',notTaken:'未撳',
+ exportJson:'匯出備份（JSON）',importJson:'匯入備份（JSON）',exportIcs:'匯出日曆（ICS）',
+ backupHint:'備份檔包含健康資料，請存喺安全地方。匯入會取代而家所有資料。ICS 可以加入手機日曆，提醒會可靠啲。',
+ importOk:'匯入成功。',importFail:'匯入失敗：檔案唔啱格式，資料無改變。',importConfirm:'匯入會取代而家所有資料，繼續？',
+ reminderOn:'開頁面提醒（頁面開住時通知＋聲音）',reminderSound:'提醒時播聲',
+ notifDenied:'瀏覽器未批准通知；頁面開住時仍會顯示大字橫額同播聲（如果開咗）。',
+ demoBtn:'用示範資料試下',demoNote:'示範資料只係例子，唔係醫療建議；試完可以一鍵清除。',
+ required:'請填齊必填欄位。',saved:'已儲存。',deleted:'已刪除。',
+ printTitle:'食藥大字卡',printAppt:'下次覆診',printContacts:'緊急聯絡',printFoot:'只係提醒備忘，請跟醫生指示。有唔舒服請聯絡醫生或致電 999。',
+ speechNo:'呢部裝置暫時唔支援朗讀。',reminderNow:(name,dose)=>`夠鐘食藥：${name} ${dose}`,dismiss:'知道喇',
+ weekday:['星期日','星期一','星期二','星期三','星期四','星期五','星期六'],
+ dayShort:['日','一','二','三','四','五','六'],everyDay:'每日',
+ copyMed:'複製',libraryHint:'藥物庫：將常用藥物存做範本，下次一撳加入（記得核對劑量）。',
+ saveToLib:'存入藥物庫',libEmpty:'藥物庫未有嘢。喺藥物清單撳「存入藥物庫」。',addFromLib:'加入',libAdded:'已由藥物庫加入，請核對時間同劑量。'
+},
+'zh-CN':{
+ skip:'跳到主要内容',appTitle:'安心药卡',appSub:'今天吃什么药 · 何时复诊 · 一眼看清',
+ fontSize:'字体',contrast:'高对比',reduceMotion:'减少动画',toAdvanced:'照顾者设置',toSimple:'返回大字版',
+ listen:'🔊 听今日安排',printA4:'🖨 打印大字卡（A4）',printCard:'🖨 打印卡片版',
+ todayMeds:'今日服药',nextAppt:'下次复诊',emergency:'紧急联络（点一下打电话）',
+ disclaimerTitle:'重要说明：',
+ disclaimer:'本工具只是提醒和备忘，不提供医疗建议，不会判断药物或剂量是否正确。请遵照医生和药剂师指示服药；如有不适或疑问，请联系医生、药剂师或拨打 999（紧急）。',
+ privacy:'隐私：所有资料只存在你的装置（浏览器 localStorage），不上传、不追踪、无广告。导出文件包含健康资料，请小心保管。更换装置或清除浏览器资料前，请先备份导出。',
+ clearAll:'一键清除所有资料',clearConfirm:'确定要清除所有长者、药物、复诊和记录？清除后无法复原（除非你有备份）。',
+ cleared:'已清除所有资料。',hello:'你好',todaySummary:(done,total)=> total?`今天要服药 ${total} 次，已服 ${done} 次。`:'今天没有服药安排。',
+ noMedsToday:'今天不用服药，或照顾者尚未设置。',takenBtn:'已服 ✓',undoBtn:'未服（再点取消）',
+ mealBefore:'饭前服',mealAfter:'饭后服',mealWith:'随餐服',mealAny:'不用随餐',
+ noAppt:'尚无复诊安排。照顾者可在「照顾者设置」加入。',apptIn:(d)=> d===0?'就是今天！':d===1?'明天！':`还有 ${d} 天`,
+ bring:'要带：',doctor:'医生',noContacts:'尚无紧急联络人。照顾者可在「照顾者设置」加入。',
+ tapToCall:'点一下打电话',whoIs:'正在查看哪位长者：',
+ reminderTitle:'提醒（诚实说明）',
+ reminderBody:'网页提醒只会在本页开着、装置未锁屏时响，不及原生闹钟可靠，也不会自动通知家人漏服。重要药物请同时用闹钟或药盒，不要只靠本页。照顾者可在设置中开启提醒，或导出 ICS 加入手机日历。',
+ caregiverTitle:'照顾者设置',
+ caregiverHint:'在这里帮长者填写药物、复诊和联络人；填完点「返回大字版」，长者只会看到今日安排。所有资料只存在本装置，不会上传。',
+ secElders:'1. 长者',secMeds:'2. 服药时间表',secAppts:'3. 复诊',secContacts:'4. 紧急联络人',
+ secTemplates:'5. 范本与药物库',secHistory:'6. 服药记录',secBackup:'7. 备份、导出与提醒',
+ elderName:'长者称呼（例如：陈婆婆）',elderNote:'备注（可留空）',addElder:'加入长者',save:'保存',edit:'修改',del:'删除',
+ cancelEdit:'取消修改',current:'正在查看',switchTo:'切换查看',delElderConfirm:'删除这位长者及其所有药物、复诊、联络人和记录？',
+ needElderFirst:'请先在上面加入一位长者。',forElder:'为哪位长者设置：',
+ medName:'药名（照药袋填写）',dose:'剂量（例如：1 粒／半粒／5ml）',time:'时间',meal:'饭前还是饭后',note:'备注（可留空）',
+ days:'哪几天服',addMed:'加入药物',saveMed:'保存药物修改',medList:'已设置药物',
+ apptDate:'复诊日期',apptTime:'时间',hospital:'医院／诊所',doctorName:'医生（可留空）',bringItems:'要带文件（例如：身份证、复诊纸、药袋）',
+ addAppt:'加入复诊',saveAppt:'保存复诊修改',apptList:'已设置复诊',
+ contactName:'联络人称呼（例如：大女儿）',phone:'电话号码',relation:'关系（可留空）',addContact:'加入联络人',saveContact:'保存联络人修改',contactList:'已设置联络人',
+ tplHint:'范本只是时间安排例子，药名和剂量要按医生指示改正确。不要照抄范本当医生指示。',
+ useTpl:'使用此范本',tplAdded:'已加入范本药物，请逐个改回正确药名和剂量。',
+ historyHint:'最近 14 天记录（只记录有没有点「已服」，不代表真的服了，请照顾者留意）。',
+ historyEmpty:'尚无记录。',takenAt:'已点已服',notTaken:'未点',
+ exportJson:'导出备份（JSON）',importJson:'导入备份（JSON）',exportIcs:'导出日历（ICS）',
+ backupHint:'备份文件包含健康资料，请存放在安全地方。导入会取代现在所有资料。ICS 可加入手机日历，提醒更可靠。',
+ importOk:'导入成功。',importFail:'导入失败：文件格式不正确，资料没有改变。',importConfirm:'导入会取代现在所有资料，继续？',
+ reminderOn:'开启页面提醒（页面开着时通知＋声音）',reminderSound:'提醒时播放声音',
+ notifDenied:'浏览器未批准通知；页面开着时仍会显示大字横幅和播放声音（如已开启）。',
+ demoBtn:'用示范资料试试',demoNote:'示范资料只是例子，不是医疗建议；试完可一键清除。',
+ required:'请填齐必填栏位。',saved:'已保存。',deleted:'已删除。',
+ printTitle:'服药大字卡',printAppt:'下次复诊',printContacts:'紧急联络',printFoot:'只是提醒备忘，请遵照医生指示。如有不适请联系医生或拨打 999。',
+ speechNo:'此装置暂时不支持朗读。',reminderNow:(name,dose)=>`到时间服药：${name} ${dose}`,dismiss:'知道了',
+ weekday:['星期日','星期一','星期二','星期三','星期四','星期五','星期六'],
+ dayShort:['日','一','二','三','四','五','六'],everyDay:'每日',
+ copyMed:'复制',libraryHint:'药物库：将常用药物存为范本，下次一键加入（记得核对剂量）。',
+ saveToLib:'存入药物库',libEmpty:'药物库尚无内容。在药物清单点「存入药物库」。',addFromLib:'加入',libAdded:'已从药物库加入，请核对时间和剂量。'
+},
+'en':{
+ skip:'Skip to main content',appTitle:'Elder Med Card',appSub:'Today\u2019s medicine · Next appointment · At a glance',
+ fontSize:'Text',contrast:'High contrast',reduceMotion:'Reduce motion',toAdvanced:'Caregiver settings',toSimple:'Back to large-print view',
+ listen:'🔊 Listen to today\u2019s plan',printA4:'🖨 Print large card (A4)',printCard:'🖨 Print small card',
+ todayMeds:'Medicine today',nextAppt:'Next appointment',emergency:'Emergency contacts (tap to call)',
+ disclaimerTitle:'Important: ',
+ disclaimer:'This tool is only a reminder and memo. It gives no medical advice and cannot check whether a medicine or dose is right. Follow your doctor and pharmacist. If unwell or unsure, contact your doctor or pharmacist, or call 999 in an emergency.',
+ privacy:'Privacy: all data stays on this device (browser localStorage). Nothing is uploaded or tracked, and there are no ads. Exported files contain health data — keep them safe. Back up before changing devices or clearing browser data.',
+ clearAll:'Clear all data',clearConfirm:'Clear all elders, medicines, appointments and records? This cannot be undone unless you have a backup.',
+ cleared:'All data cleared.',hello:'Hello',todaySummary:(done,total)=> total?`${total} dose(s) today, ${done} taken.`:'No medicine scheduled today.',
+ noMedsToday:'No medicine today, or the caregiver has not set it up yet.',takenBtn:'Taken ✓',undoBtn:'Not taken (tap to undo)',
+ mealBefore:'Before food',mealAfter:'After food',mealWith:'With food',mealAny:'Any time',
+ noAppt:'No appointment set. A caregiver can add one in Caregiver settings.',apptIn:(d)=> d===0?'Today!':d===1?'Tomorrow!':`In ${d} days`,
+ bring:'Bring: ',doctor:'Doctor',noContacts:'No emergency contacts yet. A caregiver can add them in Caregiver settings.',
+ tapToCall:'Tap to call',whoIs:'Viewing which elder:',
+ reminderTitle:'Reminders (honest limits)',
+ reminderBody:'Web reminders only fire while this page is open and the device is unlocked. They are less reliable than a native alarm and never notify family automatically about a missed dose. For important medicine, also use an alarm clock or pill box — do not rely on this page alone. Caregivers can turn on reminders in settings, or export an ICS file to the phone calendar.',
+ caregiverTitle:'Caregiver settings',
+ caregiverHint:'Set up medicines, appointments and contacts here. Then tap “Back to large-print view” — the elder only sees today\u2019s plan. All data stays on this device and is never uploaded.',
+ secElders:'1. Elders',secMeds:'2. Medicine timetable',secAppts:'3. Appointments',secContacts:'4. Emergency contacts',
+ secTemplates:'5. Templates & medicine library',secHistory:'6. Taken history',secBackup:'7. Backup, export & reminders',
+ elderName:'Elder\u2019s name (e.g. Mrs Chan)',elderNote:'Note (optional)',addElder:'Add elder',save:'Save',edit:'Edit',del:'Delete',
+ cancelEdit:'Cancel editing',current:'Viewing now',switchTo:'View',delElderConfirm:'Delete this elder and all their medicines, appointments, contacts and records?',
+ needElderFirst:'Please add an elder above first.',forElder:'Setting up for:',
+ medName:'Medicine name (copy from the packet)',dose:'Dose (e.g. 1 tablet / half / 5ml)',time:'Time',meal:'Before or after food',note:'Note (optional)',
+ days:'Which days',addMed:'Add medicine',saveMed:'Save medicine changes',medList:'Medicines set up',
+ apptDate:'Appointment date',apptTime:'Time',hospital:'Hospital / clinic',doctorName:'Doctor (optional)',bringItems:'Documents to bring (e.g. ID card, appointment slip, medicine packets)',
+ addAppt:'Add appointment',saveAppt:'Save appointment changes',apptList:'Appointments set up',
+ contactName:'Contact name (e.g. Eldest daughter)',phone:'Phone number',relation:'Relationship (optional)',addContact:'Add contact',saveContact:'Save contact changes',contactList:'Contacts set up',
+ tplHint:'Templates are only timing examples. Always change the name and dose to match the doctor\u2019s instructions — never treat a template as medical advice.',
+ useTpl:'Use this template',tplAdded:'Template medicines added. Please correct each name and dose.',
+ historyHint:'Last 14 days (this only records whether “Taken” was tapped — it does not prove the dose was taken).',
+ historyEmpty:'No records yet.',takenAt:'Tapped taken',notTaken:'Not tapped',
+ exportJson:'Export backup (JSON)',importJson:'Import backup (JSON)',exportIcs:'Export calendar (ICS)',
+ backupHint:'Backup files contain health data — store them safely. Importing replaces all current data. An ICS file can go into the phone calendar for more reliable reminders.',
+ importOk:'Import successful.',importFail:'Import failed: wrong file format. Nothing was changed.',importConfirm:'Importing replaces all current data. Continue?',
+ reminderOn:'Page reminders (notification + sound while page is open)',reminderSound:'Play a sound with reminders',
+ notifDenied:'Notifications were not allowed. A large banner (and sound, if on) will still show while this page is open.',
+ demoBtn:'Try with demo data',demoNote:'Demo data is only an example, not medical advice. Clear it any time with one tap.',
+ required:'Please fill in the required fields.',saved:'Saved.',deleted:'Deleted.',
+ printTitle:'Medicine Card',printAppt:'Next appointment',printContacts:'Emergency contacts',printFoot:'Reminder memo only — follow your doctor. If unwell, contact your doctor or call 999.',
+ speechNo:'Speech is not supported on this device.',reminderNow:(name,dose)=>`Time for medicine: ${name} ${dose}`,dismiss:'Got it',
+ weekday:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+ dayShort:['Su','Mo','Tu','We','Th','Fr','Sa'],everyDay:'Every day',
+ copyMed:'Copy',libraryHint:'Medicine library: save common medicines as templates to add in one tap (always re-check the dose).',
+ saveToLib:'Save to library',libEmpty:'Library is empty. Use “Save to library” in the medicine list.',addFromLib:'Add',libAdded:'Added from library. Please check the time and dose.'
+}};
+
+/* ================= Pure logic (testable) ================= */
+const STORE_KEY='elderMedCard.v1';
+function uid(){return 'id'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function pad(n){return String(n).padStart(2,'0');}
+function dateKey(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function parseDateKey(k){const p=k.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);}
+function defaultState(){return {version:1,lang:'zh-HK',mode:'simple',font:1,contrast:false,reduceMotion:false,
+  elders:[],currentElderId:null,meds:[],appointments:[],contacts:[],library:[],taken:{},
+  reminder:{enabled:false,sound:true}};}
+function medsForDate(state,elderId,date){
+  const dow=date.getDay();
+  return state.meds.filter(m=>m.elderId===elderId&&m.active!==false&&Array.isArray(m.days)&&m.days.includes(dow))
+    .slice().sort((a,b)=>a.time.localeCompare(b.time)||a.name.localeCompare(b.name));
+}
+function nextAppointment(state,elderId,now){
+  const today=dateKey(now);
+  const list=state.appointments.filter(a=>a.elderId===elderId&&a.date>=today)
+    .slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  return list[0]||null;
+}
+function daysUntil(dateStr,now){
+  const a=parseDateKey(dateKey(now)),b=parseDateKey(dateStr);
+  return Math.round((b-a)/86400000);
+}
+function icsEscape(s){return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');}
+const BYDAY=['SU','MO','TU','WE','TH','FR','SA'];
+function buildICS(state,elderId,now){
+  now=now||new Date();
+  const elder=state.elders.find(e=>e.id===elderId);
+  const stamp=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+pad(now.getUTCSeconds())+'Z';
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ElderMedicationCard//v1.0.0//ZH','CALSCALE:GREGORIAN'];
+  const mealTxt={before:'飯前',after:'飯後',with:'跟餐',any:''};
+  state.meds.filter(m=>m.elderId===elderId&&m.active!==false).forEach(m=>{
+    const days=(m.days&&m.days.length?m.days:[0,1,2,3,4,5,6]).slice().sort();
+    // first occurrence: next date (incl today) whose weekday is in days
+    let d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    for(let i=0;i<7;i++){if(days.includes(d.getDay()))break;d.setDate(d.getDate()+1);}
+    const t=(m.time||'08:00').split(':');
+    const dt=dateKey(d).replace(/-/g,'')+'T'+pad(+t[0])+pad(+t[1])+'00';
+    lines.push('BEGIN:VEVENT','UID:'+m.id+'@elder-medication-card','DTSTAMP:'+stamp,'DTSTART:'+dt,
+      'RRULE:FREQ=WEEKLY;BYDAY='+days.map(x=>BYDAY[x]).join(','),
+      'SUMMARY:'+icsEscape('食藥 '+(elder?elder.name+' ':'')+m.name+' '+m.dose+(mealTxt[m.meal]?'（'+mealTxt[m.meal]+'）':'')),
+      'DESCRIPTION:'+icsEscape((m.note||'')+' 只係提醒，請跟醫生指示。'),
+      'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+icsEscape('食藥 '+m.name),'END:VALARM','END:VEVENT');
+  });
+  state.appointments.filter(a=>a.elderId===elderId).forEach(a=>{
+    const t=(a.time||'09:00').split(':');
+    const dt=a.date.replace(/-/g,'')+'T'+pad(+t[0])+pad(+t[1])+'00';
+    lines.push('BEGIN:VEVENT','UID:'+a.id+'@elder-medication-card','DTSTAMP:'+stamp,'DTSTART:'+dt,
+      'SUMMARY:'+icsEscape('覆診 '+(elder?elder.name+' ':'')+a.hospital+(a.doctor?' '+a.doctor:'')),
+      'DESCRIPTION:'+icsEscape((a.items?'要帶：'+a.items+' ':'')+(a.note||'')),
+      'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+icsEscape('聽日覆診 '+(a.items?'記得帶：'+a.items:'')),'END:VALARM','END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n')+'\r\n';
+}
+function exportData(state){
+  const copy=JSON.parse(JSON.stringify(state));
+  copy.exportedAt=new Date().toISOString();copy.app='ElderMedicationCard';copy.version=1;
+  return copy;
+}
+function validateImport(obj){
+  if(!obj||typeof obj!=='object')throw new Error('not-object');
+  if(obj.app&&obj.app!=='ElderMedicationCard')throw new Error('wrong-app');
+  const s=defaultState();
+  ['elders','meds','appointments','contacts','library'].forEach(k=>{
+    if(obj[k]!==undefined&&!Array.isArray(obj[k]))throw new Error('bad-'+k);
+    s[k]=(obj[k]||[]).filter(x=>x&&typeof x==='object'&&typeof x.id==='string');
+  });
+  s.meds=s.meds.map(m=>({id:m.id,elderId:String(m.elderId||''),name:String(m.name||''),dose:String(m.dose||''),
+    time:/^([01]\d|2[0-3]):[0-5]\d$/.test(m.time)?m.time:'08:00',meal:['before','after','with','any'].includes(m.meal)?m.meal:'any',
+    days:Array.isArray(m.days)?m.days.filter(d=>Number.isInteger(d)&&d>=0&&d<=6):[0,1,2,3,4,5,6],
+    note:String(m.note||''),active:m.active!==false}));
+  s.elders=s.elders.map(e=>({id:e.id,name:String(e.name||''),note:String(e.note||'')}));
+  s.appointments=s.appointments.filter(a=>/^\d{4}-\d{2}-\d{2}$/.test(a.date||''))
+    .map(a=>({id:a.id,elderId:String(a.elderId||''),date:a.date,time:/^([01]\d|2[0-3]):[0-5]\d$/.test(a.time)?a.time:'09:00',
+      hospital:String(a.hospital||''),doctor:String(a.doctor||''),items:String(a.items||''),note:String(a.note||'')}));
+  s.contacts=s.contacts.map(c=>({id:c.id,elderId:String(c.elderId||''),name:String(c.name||''),phone:String(c.phone||''),relation:String(c.relation||'')}));
+  s.library=s.library.map(m=>({id:m.id,name:String(m.name||''),dose:String(m.dose||''),time:/^([01]\d|2[0-3]):[0-5]\d$/.test(m.time)?m.time:'08:00',
+    meal:['before','after','with','any'].includes(m.meal)?m.meal:'any',note:String(m.note||'')}));
+  s.taken=(obj.taken&&typeof obj.taken==='object'&&!Array.isArray(obj.taken))?obj.taken:{};
+  s.currentElderId=s.elders.some(e=>e.id===obj.currentElderId)?obj.currentElderId:(s.elders[0]?s.elders[0].id:null);
+  if(['zh-HK','zh-CN','en'].includes(obj.lang))s.lang=obj.lang;
+  if(obj.reminder&&typeof obj.reminder==='object')s.reminder={enabled:!!obj.reminder.enabled,sound:obj.reminder.sound!==false};
+  return s;
+}
+const TEMPLATES=[
+ {id:'tpl1',title:{'zh-HK':'一日一次（朝早）','zh-CN':'一天一次（早上）',en:'Once daily (morning)'},
+  desc:{'zh-HK':'朝早 8 點食一次','zh-CN':'早上 8 点服一次',en:'Once at 8:00 am'},
+  meds:[{name:'（改返藥名）',dose:'1 粒',time:'08:00',meal:'after'}]},
+ {id:'tpl2',title:{'zh-HK':'一日兩次（朝早＋夜晚）','zh-CN':'一天两次（早上＋晚上）',en:'Twice daily (morning + evening)'},
+  desc:{'zh-HK':'朝早 8 點、夜晚 8 點','zh-CN':'早上 8 点、晚上 8 点',en:'8:00 am and 8:00 pm'},
+  meds:[{name:'（改返藥名）',dose:'1 粒',time:'08:00',meal:'after'},{name:'（改返藥名）',dose:'1 粒',time:'20:00',meal:'after'}]},
+ {id:'tpl3',title:{'zh-HK':'一日三次飯後','zh-CN':'一天三次饭后',en:'Three times daily after food'},
+  desc:{'zh-HK':'朝 8、午 1、晚 7，飯後食','zh-CN':'早 8、午 1、晚 7，饭后服',en:'8 am, 1 pm, 7 pm after food'},
+  meds:[{name:'（改返藥名）',dose:'1 粒',time:'08:00',meal:'after'},{name:'（改返藥名）',dose:'1 粒',time:'13:00',meal:'after'},{name:'（改返藥名）',dose:'1 粒',time:'19:00',meal:'after'}]},
+ {id:'tpl4',title:{'zh-HK':'睡前一次','zh-CN':'睡前一次',en:'Once at bedtime'},
+  desc:{'zh-HK':'夜晚 10 點瞓覺前','zh-CN':'晚上 10 点睡前',en:'10:00 pm before bed'},
+  meds:[{name:'（改返藥名）',dose:'1 粒',time:'22:00',meal:'any'}]},
+ {id:'tpl5',title:{'zh-HK':'隔日一次（星期一三五）','zh-CN':'隔天一次（周一三五）',en:'Mon / Wed / Fri'},
+  desc:{'zh-HK':'星期一、三、五朝早 8 點','zh-CN':'周一、三、五早上 8 点',en:'Mon, Wed, Fri at 8:00 am'},
+  meds:[{name:'（改返藥名）',dose:'1 粒',time:'08:00',meal:'after',days:[1,3,5]}]}
+];
+function demoState(){
+  const s=defaultState();const elderId=uid();
+  const appt=new Date();appt.setDate(appt.getDate()+7);
+  s.elders=[{id:elderId,name:'陳婆婆（示範）',note:'示範資料'}];s.currentElderId=elderId;
+  s.meds=[
+   {id:uid(),elderId,name:'示範藥 A',dose:'1 粒',time:'08:00',meal:'after',days:[0,1,2,3,4,5,6],note:'示範，唔係真藥',active:true},
+   {id:uid(),elderId,name:'示範藥 B',dose:'半粒',time:'13:00',meal:'before',days:[0,1,2,3,4,5,6],note:'',active:true},
+   {id:uid(),elderId,name:'示範藥 C',dose:'1 粒',time:'21:00',meal:'any',days:[0,1,2,3,4,5,6],note:'瞓覺前',active:true}];
+  s.appointments=[{id:uid(),elderId,date:dateKey(appt),time:'10:30',hospital:'示範醫院（示範）',doctor:'示範醫生',items:'身份證、覆診紙、藥袋',note:''}];
+  s.contacts=[{id:uid(),elderId,name:'大女（示範）',phone:'00000000',relation:'家人'}];
+  return s;
+}
+if(typeof module!=='undefined'&&module.exports){
+  module.exports={I18N,TEMPLATES,defaultState,medsForDate,nextAppointment,daysUntil,buildICS,exportData,validateImport,demoState,dateKey};
+}
+</script>
+<script id="ui">
+'use strict';
+(function(){
+if(typeof document==='undefined')return;
+let state=defaultState();
+try{const raw=localStorage.getItem(STORE_KEY);if(raw)state=Object.assign(defaultState(),JSON.parse(raw));}catch(e){}
+if(new URLSearchParams(location.search).get('demo')==='1'&&state.elders.length===0){state=demoState();save();}
+let editing={elder:null,med:null,appt:null,contact:null};
+const $=s=>document.querySelector(s);
+function t(k){const d=I18N[state.lang]||I18N['zh-HK'];return d[k]!==undefined?d[k]:(I18N['zh-HK'][k]||k);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}}
+function elder(){return state.elders.find(e=>e.id===state.currentElderId)||state.elders[0]||null;}
+function mealTxt(m){return t({before:'mealBefore',after:'mealAfter',with:'mealWith',any:'mealAny'}[m]||'mealAny');}
+function daysTxt(days){if(!days||days.length===7)return t('everyDay');return days.slice().sort().map(d=>t('dayShort')[d]).join('、');}
+function announce(msg){const b=$('#reminderBanner');b.innerHTML=esc(msg)+' <button type="button" id="bannerOk">'+esc(t('dismiss'))+'</button>';
+  b.classList.add('show');$('#bannerOk').onclick=()=>b.classList.remove('show');}
+
+function applyPrefs(){
+  document.documentElement.lang=state.lang==='zh-HK'?'zh-Hant-HK':state.lang;
+  document.documentElement.style.setProperty('--scale',[1,1.18,1.38][state.font-1]||1);
+  document.body.classList.toggle('contrast',!!state.contrast);
+  document.body.classList.toggle('reduce-motion',!!state.reduceMotion);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===state.lang)));
+  document.querySelectorAll('[data-font]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.font===state.font)));
+  $('#contrastBtn').setAttribute('aria-pressed',String(!!state.contrast));
+  $('#motionBtn').setAttribute('aria-pressed',String(!!state.reduceMotion));
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
+  $('#modeBtn').textContent=state.mode==='simple'?t('toAdvanced'):t('toSimple');
+  $('#modeBtn').setAttribute('aria-pressed',String(state.mode==='advanced'));
+  $('#simpleView').hidden=state.mode!=='simple';
+  $('#advancedView').hidden=state.mode!=='advanced';
+}
+
+function renderSimple(){
+  const now=new Date(),e=elder(),key=dateKey(now);
+  $('#heroDate').textContent=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+' '+t('weekday')[now.getDay()];
+  $('#heroWho').textContent=e?(t('hello')+'，'+e.name):t('appTitle');
+  const meds=e?medsForDate(state,e.id,now):[];
+  const takenToday=state.taken[key]||{};
+  const done=meds.filter(m=>takenToday[m.id]).length;
+  $('#heroSummary').textContent=e?t('todaySummary')(done,meds.length):t('noMedsToday');
+  // elder picker (only if >1)
+  $('#elderPicker').innerHTML=state.elders.length>1?
+    '<div class="card"><h2>'+esc(t('whoIs'))+'</h2><div class="rowbtns">'+
+    state.elders.map(x=>'<button type="button" data-pick-elder="'+x.id+'" aria-pressed="'+String(e&&x.id===e.id)+'">'+esc(x.name)+'</button>').join('')+
+    '</div></div>':'';
+  document.querySelectorAll('[data-pick-elder]').forEach(b=>b.onclick=()=>{state.currentElderId=b.dataset.pickElder;save();render();});
+  // today meds
+  if(!e){
+    $('#todayList').innerHTML='<p class="empty">'+esc(t('noMedsToday'))+'</p>'+
+      '<div class="form-actions"><button type="button" class="primary" id="demoBtn">'+esc(t('demoBtn'))+'</button>'+
+      '<button type="button" id="goSetupBtn">'+esc(t('toAdvanced'))+'</button></div><p class="empty">'+esc(t('demoNote'))+'</p>';
+    $('#demoBtn').onclick=()=>{const lang=state.lang;state=demoState();state.lang=lang;save();render();};
+    $('#goSetupBtn').onclick=()=>{state.mode='advanced';save();render();};
+  }else if(!meds.length){
+    $('#todayList').innerHTML='<p class="empty">'+esc(t('noMedsToday'))+'</p>';
+  }else{
+    $('#todayList').innerHTML=meds.map(m=>{
+      const isDone=!!takenToday[m.id];
+      return '<div class="med'+(isDone?' done':'')+'">'+
+        '<div class="time">'+esc(m.time)+'<small>'+esc(mealTxt(m.meal))+'</small></div>'+
+        '<div class="info"><div class="name">'+esc(m.name)+'</div>'+
+        '<div class="detail">'+esc(m.dose)+(m.note?' · '+esc(m.note):'')+'</div></div>'+
+        '<button type="button" class="taken" data-taken="'+m.id+'" aria-pressed="'+String(isDone)+'" aria-label="'+esc(m.time+' '+m.name+' '+m.dose)+'">'+
+        esc(isDone?t('undoBtn'):t('takenBtn'))+'</button></div>';
+    }).join('');
+    document.querySelectorAll('[data-taken]').forEach(b=>b.onclick=()=>{
+      const k=dateKey(new Date());state.taken[k]=state.taken[k]||{};
+      if(state.taken[k][b.dataset.taken])delete state.taken[k][b.dataset.taken];
+      else state.taken[k][b.dataset.taken]=new Date().toISOString();
+      save();renderSimple();
+    });
+  }
+  // appointment
+  const appt=e?nextAppointment(state,e.id,now):null;
+  $('#apptBox').innerHTML=appt?
+    '<div class="count">'+esc(t('apptIn')(daysUntil(appt.date,now)))+'</div>'+
+    '<div class="big">'+esc(appt.date)+' '+esc(appt.time)+'</div>'+
+    '<div class="detail">'+esc(appt.hospital)+(appt.doctor?' · '+esc(t('doctor'))+' '+esc(appt.doctor):'')+'</div>'+
+    (appt.items?'<div class="detail">'+esc(t('bring'))+esc(appt.items)+'</div>':'')+
+    (appt.note?'<div class="detail">'+esc(appt.note)+'</div>':'')
+    :'<p class="empty">'+esc(t('noAppt'))+'</p>';
+  // contacts
+  const contacts=e?state.contacts.filter(c=>c.elderId===e.id):[];
+  $('#contactBox').innerHTML=contacts.length?contacts.map(c=>{
+    const tel=c.phone.replace(/[^0-9+]/g,'');
+    return '<a class="call" href="tel:'+esc(tel)+'" aria-label="'+esc(t('tapToCall')+' '+c.name+' '+c.phone)+'">'+
+      '<span class="cname">'+esc(c.name)+(c.relation?'（'+esc(c.relation)+'）':'')+'</span>'+
+      '<span class="cphone">📞 '+esc(c.phone)+'</span><span class="hint">'+esc(t('tapToCall'))+'</span></a>';
+  }).join(''):'<p class="empty">'+esc(t('noContacts'))+'</p>';
+  $('#reminderNotice').innerHTML='<strong>'+esc(t('reminderTitle'))+'</strong><br>'+esc(t('reminderBody'));
+}
+
+/* ---------- Advanced ---------- */
+function elderOptions(sel){return state.elders.map(e=>'<option value="'+e.id+'"'+(e.id===sel?' selected':'')+'>'+esc(e.name)+'</option>').join('');}
+function renderAdvanced(){
+  const e=elder();const cur=e?e.id:null;
+  const dayBoxes=sel=>'<div class="days" role="group" aria-label="'+esc(t('days'))+'">'+
+    [0,1,2,3,4,5,6].map(d=>'<label><input type="checkbox" name="medDay" value="'+d+'"'+((sel||[0,1,2,3,4,5,6]).includes(d)?' checked':'')+'>'+esc(t('dayShort')[d])+'</label>').join('')+'</div>';
+  const mealOptions=sel=>['before','after','with','any'].map(m=>'<option value="'+m+'"'+(m===sel?' selected':'')+'>'+esc(mealTxt(m))+'</option>').join('');
+  const em=editing.med?state.meds.find(m=>m.id===editing.med):null;
+  const ea=editing.appt?state.appointments.find(a=>a.id===editing.appt):null;
+  const ec=editing.contact?state.contacts.find(c=>c.id===editing.contact):null;
+  const ee=editing.elder?state.elders.find(x=>x.id===editing.elder):null;
+
+  let html='';
+  /* Elders */
+  html+='<details class="group" open><summary>'+esc(t('secElders'))+'</summary><div class="body">'+
+    '<form id="elderForm"><div class="grid">'+
+    '<div><label for="elderName">'+esc(t('elderName'))+' *</label><input id="elderName" required value="'+esc(ee?ee.name:'')+'"></div>'+
+    '<div><label for="elderNote">'+esc(t('elderNote'))+'</label><input id="elderNote" value="'+esc(ee?ee.note:'')+'"></div></div>'+
+    '<div class="form-actions"><button type="submit" class="primary">'+esc(ee?t('save'):t('addElder'))+'</button>'+
+    (ee?'<button type="button" data-cancel="elder">'+esc(t('cancelEdit'))+'</button>':'')+'</div></form>'+
+    '<ul class="list">'+state.elders.map(x=>'<li><span class="main"><strong>'+esc(x.name)+'</strong>'+
+      (x.note?' <span class="sub">'+esc(x.note)+'</span>':'')+(cur===x.id?' <span class="sub">（'+esc(t('current'))+'）</span>':'')+'</span>'+
+      '<span class="rowbtns">'+(cur!==x.id?'<button type="button" class="small" data-switch-elder="'+x.id+'">'+esc(t('switchTo'))+'</button>':'')+
+      '<button type="button" class="small" data-edit-elder="'+x.id+'">'+esc(t('edit'))+'</button>'+
+      '<button type="button" class="small danger" data-del-elder="'+x.id+'">'+esc(t('del'))+'</button></span></li>').join('')+'</ul>'+
+    '</div></details>';
+
+  if(!e){html+='<div class="notice">'+esc(t('needElderFirst'))+'</div>';$('#advancedBody').innerHTML=html;bindAdvanced();return;}
+
+  const elderSel='<div style="margin-bottom:16px"><label for="setupElder">'+esc(t('forElder'))+'</label>'+
+    '<select id="setupElder">'+elderOptions(cur)+'</select></div>';
+
+  /* Meds */
+  const myMeds=state.meds.filter(m=>m.elderId===cur).slice().sort((a,b)=>a.time.localeCompare(b.time));
+  html+='<details class="group" open><summary>'+esc(t('secMeds'))+'</summary><div class="body">'+elderSel+
+    '<form id="medForm"><div class="grid">'+
+    '<div><label for="medName">'+esc(t('medName'))+' *</label><input id="medName" required value="'+esc(em?em.name:'')+'"></div>'+
+    '<div><label for="medDose">'+esc(t('dose'))+' *</label><input id="medDose" required value="'+esc(em?em.dose:'')+'"></div>'+
+    '<div><label for="medTime">'+esc(t('time'))+' *</label><input id="medTime" type="time" required value="'+esc(em?em.time:'08:00')+'"></div>'+
+    '<div><label for="medMeal">'+esc(t('meal'))+'</label><select id="medMeal">'+mealOptions(em?em.meal:'after')+'</select></div>'+
+    '<div><label for="medNote">'+esc(t('note'))+'</label><input id="medNote" value="'+esc(em?em.note:'')+'"></div></div>'+
+    '<div style="margin-top:14px"><label>'+esc(t('days'))+'</label>'+dayBoxes(em?em.days:null)+'</div>'+
+    '<div class="form-actions"><button type="submit" class="primary">'+esc(em?t('saveMed'):t('addMed'))+'</button>'+
+    (em?'<button type="button" data-cancel="med">'+esc(t('cancelEdit'))+'</button>':'')+'</div></form>'+
+    '<h3>'+esc(t('medList'))+'（'+esc(e.name)+'）</h3><ul class="list">'+
+    myMeds.map(m=>'<li><span class="main"><strong>'+esc(m.time)+' '+esc(m.name)+'</strong> '+esc(m.dose)+
+      ' <span class="sub">'+esc(mealTxt(m.meal))+' · '+esc(daysTxt(m.days))+(m.note?' · '+esc(m.note):'')+'</span></span>'+
+      '<span class="rowbtns"><button type="button" class="small" data-edit-med="'+m.id+'">'+esc(t('edit'))+'</button>'+
+      '<button type="button" class="small" data-copy-med="'+m.id+'">'+esc(t('copyMed'))+'</button>'+
+      '<button type="button" class="small" data-lib-med="'+m.id+'">'+esc(t('saveToLib'))+'</button>'+
+      '<button type="button" class="small danger" data-del-med="'+m.id+'">'+esc(t('del'))+'</button></span></li>').join('')+
+    '</ul></div></details>';
+
+  /* Appointments */
+  const myAppts=state.appointments.filter(a=>a.elderId===cur).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  html+='<details class="group"><summary>'+esc(t('secAppts'))+'</summary><div class="body">'+
+    '<form id="apptForm"><div class="grid">'+
+    '<div><label for="apptDate">'+esc(t('apptDate'))+' *</label><input id="apptDate" type="date" required value="'+esc(ea?ea.date:'')+'"></div>'+
+    '<div><label for="apptTime">'+esc(t('apptTime'))+' *</label><input id="apptTime" type="time" required value="'+esc(ea?ea.time:'10:00')+'"></div>'+
+    '<div><label for="apptHospital">'+esc(t('hospital'))+' *</label><input id="apptHospital" required value="'+esc(ea?ea.hospital:'')+'"></div>'+
+    '<div><label for="apptDoctor">'+esc(t('doctorName'))+'</label><input id="apptDoctor" value="'+esc(ea?ea.doctor:'')+'"></div>'+
+    '<div><label for="apptItems">'+esc(t('bringItems'))+'</label><input id="apptItems" value="'+esc(ea?ea.items:'')+'"></div>'+
+    '<div><label for="apptNote">'+esc(t('note'))+'</label><input id="apptNote" value="'+esc(ea?ea.note:'')+'"></div></div>'+
+    '<div class="form-actions"><button type="submit" class="primary">'+esc(ea?t('saveAppt'):t('addAppt'))+'</button>'+
+    (ea?'<button type="button" data-cancel="appt">'+esc(t('cancelEdit'))+'</button>':'')+'</div></form>'+
+    '<h3>'+esc(t('apptList'))+'</h3><ul class="list">'+
+    myAppts.map(a=>'<li><span class="main"><strong>'+esc(a.date)+' '+esc(a.time)+' '+esc(a.hospital)+'</strong>'+
+      ' <span class="sub">'+esc(a.doctor||'')+(a.items?' · '+esc(t('bring'))+esc(a.items):'')+'</span></span>'+
+      '<span class="rowbtns"><button type="button" class="small" data-edit-appt="'+a.id+'">'+esc(t('edit'))+'</button>'+
+      '<button type="button" class="small danger" data-del-appt="'+a.id+'">'+esc(t('del'))+'</button></span></li>').join('')+
+    '</ul></div></details>';
+
+  /* Contacts */
+  const myContacts=state.contacts.filter(c=>c.elderId===cur);
+  html+='<details class="group"><summary>'+esc(t('secContacts'))+'</summary><div class="body">'+
+    '<form id="contactForm"><div class="grid">'+
+    '<div><label for="contactName">'+esc(t('contactName'))+' *</label><input id="contactName" required value="'+esc(ec?ec.name:'')+'"></div>'+
+    '<div><label for="contactPhone">'+esc(t('phone'))+' *</label><input id="contactPhone" type="tel" required value="'+esc(ec?ec.phone:'')+'"></div>'+
+    '<div><label for="contactRelation">'+esc(t('relation'))+'</label><input id="contactRelation" value="'+esc(ec?ec.relation:'')+'"></div></div>'+
+    '<div class="form-actions"><button type="submit" class="primary">'+esc(ec?t('saveContact'):t('addContact'))+'</button>'+
+    (ec?'<button type="button" data-cancel="contact">'+esc(t('cancelEdit'))+'</button>':'')+'</div></form>'+
+    '<h3>'+esc(t('contactList'))+'</h3><ul class="list">'+
+    myContacts.map(c=>'<li><span class="main"><strong>'+esc(c.name)+'</strong> '+esc(c.phone)+
+      ' <span class="sub">'+esc(c.relation||'')+'</span></span>'+
+      '<span class="rowbtns"><button type="button" class="small" data-edit-contact="'+c.id+'">'+esc(t('edit'))+'</button>'+
+      '<button type="button" class="small danger" data-del-contact="'+c.id+'">'+esc(t('del'))+'</button></span></li>').join('')+
+    '</ul></div></details>';
+
+  /* Templates + library */
+  html+='<details class="group"><summary>'+esc(t('secTemplates'))+'</summary><div class="body">'+
+    '<p>'+esc(t('tplHint'))+'</p><div class="tpl-grid">'+
+    TEMPLATES.map(tp=>'<div class="tpl"><h3>'+esc(tp.title[state.lang]||tp.title['zh-HK'])+'</h3><p>'+esc(tp.desc[state.lang]||tp.desc['zh-HK'])+'</p>'+
+      '<button type="button" data-tpl="'+tp.id+'">'+esc(t('useTpl'))+'</button></div>').join('')+'</div>'+
+    '<h3 style="margin-top:26px">'+esc(t('libraryHint'))+'</h3>'+
+    (state.library.length?'<ul class="list">'+state.library.map(m=>'<li><span class="main"><strong>'+esc(m.time)+' '+esc(m.name)+'</strong> '+esc(m.dose)+
+      ' <span class="sub">'+esc(mealTxt(m.meal))+'</span></span><span class="rowbtns">'+
+      '<button type="button" class="small" data-add-lib="'+m.id+'">'+esc(t('addFromLib'))+'</button>'+
+      '<button type="button" class="small danger" data-del-lib="'+m.id+'">'+esc(t('del'))+'</button></span></li>').join('')+'</ul>'
+      :'<p class="empty">'+esc(t('libEmpty'))+'</p>')+
+    '</div></details>';
+
+  /* History */
+  let hist='';
+  for(let i=0;i<14;i++){
+    const d=new Date();d.setDate(d.getDate()-i);const k=dateKey(d);
+    const meds=medsForDate(state,cur,d);if(!meds.length)continue;
+    const tk=state.taken[k]||{};
+    hist+='<li><span class="main"><strong>'+k+' '+esc(t('weekday')[d.getDay()])+'</strong><br>'+
+      meds.map(m=>esc(m.time+' '+m.name)+'：'+(tk[m.id]?'✓ '+esc(t('takenAt')):'— '+esc(t('notTaken')))).join('<br>')+'</span></li>';
+  }
+  html+='<details class="group"><summary>'+esc(t('secHistory'))+'</summary><div class="body"><p>'+esc(t('historyHint'))+'</p>'+
+    (hist?'<ul class="list">'+hist+'</ul>':'<p class="empty">'+esc(t('historyEmpty'))+'</p>')+'</div></details>';
+
+  /* Backup / reminder */
+  html+='<details class="group"><summary>'+esc(t('secBackup'))+'</summary><div class="body">'+
+    '<p>'+esc(t('backupHint'))+'</p><p>'+esc(t('reminderBody'))+'</p>'+
+    '<div class="form-actions">'+
+    '<button type="button" id="exportJsonBtn">'+esc(t('exportJson'))+'</button>'+
+    '<button type="button" id="importJsonBtn">'+esc(t('importJson'))+'</button>'+
+    '<input type="file" id="importFile" accept="application/json,.json" class="sr-only" aria-label="'+esc(t('importJson'))+'">'+
+    '<button type="button" id="exportIcsBtn" class="accent">'+esc(t('exportIcs'))+'</button></div>'+
+    '<div style="margin-top:22px"><label><input type="checkbox" id="reminderOn" style="width:auto;min-height:auto;transform:scale(1.6);margin-right:12px"'+(state.reminder.enabled?' checked':'')+'>'+esc(t('reminderOn'))+'</label>'+
+    '<label><input type="checkbox" id="reminderSound" style="width:auto;min-height:auto;transform:scale(1.6);margin-right:12px"'+(state.reminder.sound?' checked':'')+'>'+esc(t('reminderSound'))+'</label></div>'+
+    '<div class="form-actions"><button type="button" id="printA4Btn2">'+esc(t('printA4'))+'</button>'+
+    '<button type="button" id="printCardBtn2">'+esc(t('printCard'))+'</button></div>'+
+    '</div></details>';
+
+  $('#advancedBody').innerHTML=html;
+  bindAdvanced();
+}
+
+function download(name,content,type){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type:type||'text/plain;charset=utf-8'}));
+  a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function bindAdvanced(){
+  const e=elder();const cur=e?e.id:null;
+  const on=(sel,ev,fn)=>document.querySelectorAll(sel).forEach(el=>el.addEventListener(ev,()=>fn(el)));
+  on('[data-cancel]','click',el=>{editing[el.dataset.cancel]=null;renderAdvanced();});
+  on('[data-switch-elder]','click',el=>{state.currentElderId=el.dataset.switchElder;save();render();});
+  on('[data-edit-elder]','click',el=>{editing.elder=el.dataset.editElder;renderAdvanced();});
+  on('[data-del-elder]','click',el=>{
+    if(!confirm(t('delElderConfirm')))return;const id=el.dataset.delElder;
+    const medIds=state.meds.filter(m=>m.elderId===id).map(m=>m.id);
+    state.elders=state.elders.filter(x=>x.id!==id);
+    state.meds=state.meds.filter(m=>m.elderId!==id);
+    state.appointments=state.appointments.filter(a=>a.elderId!==id);
+    state.contacts=state.contacts.filter(c=>c.elderId!==id);
+    Object.values(state.taken).forEach(day=>medIds.forEach(id2=>delete day[id2]));
+    if(state.currentElderId===id)state.currentElderId=state.elders[0]?state.elders[0].id:null;
+    save();render();announce(t('deleted'));
+  });
+  const elderForm=$('#elderForm');
+  if(elderForm)elderForm.onsubmit=ev=>{ev.preventDefault();
+    const name=$('#elderName').value.trim();if(!name){alert(t('required'));return;}
+    if(editing.elder){const x=state.elders.find(v=>v.id===editing.elder);x.name=name;x.note=$('#elderNote').value.trim();editing.elder=null;}
+    else{const id=uid();state.elders.push({id,name,note:$('#elderNote').value.trim()});state.currentElderId=id;}
+    save();render();announce(t('saved'));};
+  const setupElder=$('#setupElder');
+  if(setupElder)setupElder.onchange=()=>{state.currentElderId=setupElder.value;editing={elder:null,med:null,appt:null,contact:null};save();render();};
+
+  const medForm=$('#medForm');
+  if(medForm)medForm.onsubmit=ev=>{ev.preventDefault();
+    const name=$('#medName').value.trim(),dose=$('#medDose').value.trim(),time=$('#medTime').value;
+    const days=[...document.querySelectorAll('input[name=medDay]:checked')].map(x=>+x.value);
+    if(!name||!dose||!time||!days.length){alert(t('required'));return;}
+    const data={elderId:cur,name,dose,time,meal:$('#medMeal').value,days,note:$('#medNote').value.trim(),active:true};
+    if(editing.med){Object.assign(state.meds.find(m=>m.id===editing.med),data);editing.med=null;}
+    else state.meds.push(Object.assign({id:uid()},data));
+    save();render();announce(t('saved'));};
+  on('[data-edit-med]','click',el=>{editing.med=el.dataset.editMed;renderAdvanced();});
+  on('[data-del-med]','click',el=>{state.meds=state.meds.filter(m=>m.id!==el.dataset.delMed);save();render();});
+  on('[data-copy-med]','click',el=>{const m=state.meds.find(x=>x.id===el.dataset.copyMed);
+    state.meds.push(Object.assign({},m,{id:uid()}));save();render();});
+  on('[data-lib-med]','click',el=>{const m=state.meds.find(x=>x.id===el.dataset.libMed);
+    state.library.push({id:uid(),name:m.name,dose:m.dose,time:m.time,meal:m.meal,note:m.note});save();render();announce(t('saved'));});
+
+  const apptForm=$('#apptForm');
+  if(apptForm)apptForm.onsubmit=ev=>{ev.preventDefault();
+    const data={elderId:cur,date:$('#apptDate').value,time:$('#apptTime').value,hospital:$('#apptHospital').value.trim(),
+      doctor:$('#apptDoctor').value.trim(),items:$('#apptItems').value.trim(),note:$('#apptNote').value.trim()};
+    if(!data.date||!data.time||!data.hospital){alert(t('required'));return;}
+    if(editing.appt){Object.assign(state.appointments.find(a=>a.id===editing.appt),data);editing.appt=null;}
+    else state.appointments.push(Object.assign({id:uid()},data));
+    save();render();announce(t('saved'));};
+  on('[data-edit-appt]','click',el=>{editing.appt=el.dataset.editAppt;renderAdvanced();});
+  on('[data-del-appt]','click',el=>{state.appointments=state.appointments.filter(a=>a.id!==el.dataset.delAppt);save();render();});
+
+  const contactForm=$('#contactForm');
+  if(contactForm)contactForm.onsubmit=ev=>{ev.preventDefault();
+    const data={elderId:cur,name:$('#contactName').value.trim(),phone:$('#contactPhone').value.trim(),relation:$('#contactRelation').value.trim()};
+    if(!data.name||!data.phone){alert(t('required'));return;}
+    if(editing.contact){Object.assign(state.contacts.find(c=>c.id===editing.contact),data);editing.contact=null;}
+    else state.contacts.push(Object.assign({id:uid()},data));
+    save();render();announce(t('saved'));};
+  on('[data-edit-contact]','click',el=>{editing.contact=el.dataset.editContact;renderAdvanced();});
+  on('[data-del-contact]','click',el=>{state.contacts=state.contacts.filter(c=>c.id!==el.dataset.delContact);save();render();});
+
+  on('[data-tpl]','click',el=>{const tp=TEMPLATES.find(x=>x.id===el.dataset.tpl);
+    tp.meds.forEach(m=>state.meds.push({id:uid(),elderId:cur,name:m.name,dose:m.dose,time:m.time,meal:m.meal,
+      days:m.days||[0,1,2,3,4,5,6],note:'',active:true}));
+    save();render();announce(t('tplAdded'));});
+  on('[data-add-lib]','click',el=>{const m=state.library.find(x=>x.id===el.dataset.addLib);
+    state.meds.push({id:uid(),elderId:cur,name:m.name,dose:m.dose,time:m.time,meal:m.meal,days:[0,1,2,3,4,5,6],note:m.note,active:true});
+    save();render();announce(t('libAdded'));});
+  on('[data-del-lib]','click',el=>{state.library=state.library.filter(m=>m.id!==el.dataset.delLib);save();render();});
+
+  const ej=$('#exportJsonBtn');if(ej)ej.onclick=()=>download('elder-medication-backup-'+dateKey(new Date())+'.json',
+    JSON.stringify(exportData(state),null,2),'application/json');
+  const ei=$('#exportIcsBtn');if(ei)ei.onclick=()=>download('elder-medication-'+dateKey(new Date())+'.ics',
+    buildICS(state,cur),'text/calendar;charset=utf-8');
+  const ib=$('#importJsonBtn'),file=$('#importFile');
+  if(ib&&file){ib.onclick=()=>file.click();
+    file.onchange=()=>{const f=file.files[0];if(!f)return;
+      f.text().then(txt=>{
+        let obj;try{obj=JSON.parse(txt);}catch(err){alert(t('importFail'));return;}
+        if(!confirm(t('importConfirm')))return;
+        try{const lang=state.lang,font=state.font;state=validateImport(obj);state.lang=lang;state.font=font;state.mode='advanced';save();render();announce(t('importOk'));}
+        catch(err){alert(t('importFail'));}
+      });};}
+  const ro=$('#reminderOn');
+  if(ro)ro.onchange=async()=>{state.reminder.enabled=ro.checked;save();
+    if(ro.checked&&'Notification' in window&&Notification.permission==='default'){
+      const p=await Notification.requestPermission();
+      if(p!=='granted')announce(t('notifDenied'));
+    }else if(ro.checked&&(!('Notification' in window)||Notification.permission!=='granted'))announce(t('notifDenied'));};
+  const rs=$('#reminderSound');if(rs)rs.onchange=()=>{state.reminder.sound=rs.checked;save();};
+  const p1=$('#printA4Btn2');if(p1)p1.onclick=()=>printCard('a4');
+  const p2=$('#printCardBtn2');if(p2)p2.onclick=()=>printCard('card');
+}
+
+/* ---------- Speech / print / reminder ---------- */
+function readToday(){
+  if(!('speechSynthesis' in window)){announce(t('speechNo'));return;}
+  const e=elder(),now=new Date();const meds=e?medsForDate(state,e.id,now):[];
+  const appt=e?nextAppointment(state,e.id,now):null;
+  let text=(e?e.name+'。':'')+t('todayMeds')+'。'+
+    (meds.length?meds.map(m=>m.time+'，'+m.name+'，'+m.dose+'，'+mealTxt(m.meal)).join('。')+'。':t('noMedsToday'))+
+    (appt?t('nextAppt')+'：'+appt.date+' '+appt.time+'，'+appt.hospital+'。'+(appt.items?t('bring')+appt.items+'。':''):'');
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=state.lang==='zh-HK'?'yue-Hant-HK':state.lang==='zh-CN'?'zh-CN':'en-US';
+  u.rate=0.88;
+  const voices=speechSynthesis.getVoices();
+  const v=voices.find(x=>x.lang&&x.lang.toLowerCase().startsWith(state.lang==='zh-HK'?'yue':state.lang.toLowerCase()))||
+          voices.find(x=>x.lang&&x.lang.toLowerCase().startsWith('zh'));
+  if(v)u.voice=v;
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+function printCard(size){
+  const e=elder(),now=new Date();const meds=e?medsForDate(state,e.id,now):[];
+  const appt=e?nextAppointment(state,e.id,now):null;
+  const contacts=e?state.contacts.filter(c=>c.elderId===e.id):[];
+  document.body.classList.toggle('print-card',size==='card');
+  $('#printArea').innerHTML=
+    '<h1>'+esc(t('printTitle'))+(e?' — '+esc(e.name):'')+'</h1>'+
+    '<div class="pdate">'+dateKey(now)+' '+esc(t('weekday')[now.getDay()])+'</div>'+
+    '<table><thead><tr><th>'+esc(t('time'))+'</th><th>'+esc(t('todayMeds'))+'</th><th>✓</th></tr></thead><tbody>'+
+    (meds.length?meds.map(m=>'<tr><td>'+esc(m.time)+'<small>'+esc(mealTxt(m.meal))+'</small></td>'+
+      '<td>'+esc(m.name)+' '+esc(m.dose)+(m.note?'<small>'+esc(m.note)+'</small>':'')+'</td><td>☐</td></tr>').join('')
+      :'<tr><td colspan="3">'+esc(t('noMedsToday'))+'</td></tr>')+
+    '</tbody></table>'+
+    '<div class="psec">'+esc(t('printAppt'))+'</div><div class="pbig">'+
+    (appt?esc(appt.date)+' '+esc(appt.time)+' '+esc(appt.hospital)+(appt.doctor?' · '+esc(appt.doctor):'')+
+      (appt.items?'<br>'+esc(t('bring'))+esc(appt.items):''):esc(t('noAppt')))+'</div>'+
+    '<div class="psec">'+esc(t('printContacts'))+'</div><div class="pbig">'+
+    (contacts.length?contacts.map(c=>esc(c.name)+'：'+esc(c.phone)).join('<br>'):esc(t('noContacts')))+'</div>'+
+    '<div class="pfoot">'+esc(t('printFoot'))+'</div>';
+  window.print();
+}
+const notified=new Set();
+function beep(){
+  try{const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    [0,0.35,0.7].forEach(off=>{const o=ctx.createOscillator(),g=ctx.createGain();
+      o.frequency.value=880;o.connect(g);g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.25,ctx.currentTime+off);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+off+0.3);
+      o.start(ctx.currentTime+off);o.stop(ctx.currentTime+off+0.32);});
+  }catch(e){}
+}
+function checkReminders(){
+  if(!state.reminder.enabled)return;
+  const now=new Date(),e=elder();if(!e)return;
+  const hhmm=pad(now.getHours())+':'+pad(now.getMinutes());
+  medsForDate(state,e.id,now).forEach(m=>{
+    const k=dateKey(now)+' '+m.id+' '+hhmm;
+    if(m.time===hhmm&&!notified.has(k)&&!(state.taken[dateKey(now)]||{})[m.id]){
+      notified.add(k);
+      const msg=t('reminderNow')(m.name,m.dose);
+      announce('⏰ '+msg);
+      if(state.reminder.sound)beep();
+      if('Notification' in window&&Notification.permission==='granted'){
+        try{new Notification(t('appTitle'),{body:msg});}catch(err){}
+      }
+    }
+  });
+}
+setInterval(checkReminders,20000);
+
+/* ---------- Wire up ---------- */
+function render(){applyPrefs();renderSimple();if(state.mode==='advanced')renderAdvanced();}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{state.lang=b.dataset.lang;save();render();});
+document.querySelectorAll('[data-font]').forEach(b=>b.onclick=()=>{state.font=+b.dataset.font;save();render();});
+$('#contrastBtn').onclick=()=>{state.contrast=!state.contrast;save();render();};
+$('#motionBtn').onclick=()=>{state.reduceMotion=!state.reduceMotion;save();render();};
+$('#modeBtn').onclick=()=>{state.mode=state.mode==='simple'?'advanced':'simple';save();render();
+  window.scrollTo({top:0,behavior:state.reduceMotion?'auto':'smooth'});};
+$('#listenBtn').onclick=readToday;
+$('#printA4Btn').onclick=()=>printCard('a4');
+$('#printCardBtn').onclick=()=>printCard('card');
+$('#clearAllBtn').onclick=()=>{if(!confirm(t('clearConfirm')))return;
+  const lang=state.lang;state=defaultState();state.lang=lang;
+  try{localStorage.removeItem(STORE_KEY);}catch(e){}
+  save();render();announce(t('cleared'));};
+render();
+window.__EMC__={getState:()=>state,medsForDate,nextAppointment,buildICS,validateImport,exportData};
+})();
+</script>
+</body>
+</html>
