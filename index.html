@@ -115,7 +115,7 @@ textarea{min-height:84px}
 .tpl p{margin:0 0 14px;color:var(--muted)}
 footer{margin-top:34px;color:var(--muted);font-size:1rem;border-top:2px solid var(--line);padding-top:22px}
 footer .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sr-only{position:absolute;left:0;width:1px;min-width:0;max-width:1px;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 #printArea{display:none}
 @media (max-width:640px){
   .wrap{padding:14px 12px 48px}
@@ -244,7 +244,7 @@ label{max-width:100%}
     <p data-i18n="privacy">私隱：所有資料只存喺你部裝置（瀏覽器 localStorage），唔上傳、唔追蹤、無廣告。匯出檔案包含健康資料，請小心保管。換裝置或清除瀏覽器資料前，請先備份匯出。</p>
     <div class="row">
       <button type="button" class="small danger" id="clearAllBtn" data-i18n="clearAll">一鍵清除所有資料</button>
-      <span id="versionTag">v1.1.0 · ElderMedicationCard</span>
+      <span id="versionTag">v1.2.0 · ElderMedicationCard</span>
     </div>
   </footer>
 </div>
@@ -290,7 +290,7 @@ const I18N = {
  historyEmpty:'未有紀錄。',takenAt:'已撳食咗',notTaken:'未撳',
  exportJson:'匯出備份（JSON）',importJson:'匯入備份（JSON）',exportIcs:'匯出日曆（ICS）',
  backupHint:'備份檔包含健康資料，請存喺安全地方。匯入會取代而家所有資料。ICS 可以加入手機日曆，提醒會可靠啲。',
- importOk:'匯入成功。',importFail:'匯入失敗：檔案唔啱格式，資料無改變。',importConfirm:'匯入會取代而家所有資料，繼續？',
+ importOk:'匯入成功。',importFail:'匯入失敗：檔案唔啱格式，資料無改變。',importConfirm:'匯入會取代而家所有資料，繼續？',importCareMate:'匯入護老伴備份',importCareMateHint:'照顧者喺護老伴入好藥物後，可以匯出備份再喺度匯入，唔使重新打一次。庫存數量唔會帶過嚟（會過時），到期日同藥房會寫入藥物備註請核對；過敏同健康備註會保留，列印藥卡會顯示過敏。匯入前會自動留一個還原點，撳錯可以還原。',undoImport:'還原匯入前資料',restoreHint:'匯入前還原點（只存呢部裝置）：',restoreConfirm:'還原去匯入前嘅資料？而家嘅資料會變成新還原點，可以再還原返。',allergy:'過敏（用戶自填）',importTooBig:'匯入失敗：檔案太大（上限 5 MB），資料無改變。',
  reminderOn:'開頁面提醒（頁面開住時通知＋聲音）',reminderSound:'提醒時播聲',
  notifDenied:'瀏覽器未批准通知；頁面開住時仍會顯示大字橫額同播聲（如果開咗）。',
  demoBtn:'用示範資料試下',demoNote:'示範資料只係例子，唔係醫療建議；試完可以一鍵清除。',
@@ -341,7 +341,7 @@ const I18N = {
  historyEmpty:'尚无记录。',takenAt:'已点已服',notTaken:'未点',
  exportJson:'导出备份（JSON）',importJson:'导入备份（JSON）',exportIcs:'导出日历（ICS）',
  backupHint:'备份文件包含健康资料，请存放在安全地方。导入会取代现在所有资料。ICS 可加入手机日历，提醒更可靠。',
- importOk:'导入成功。',importFail:'导入失败：文件格式不正确，资料没有改变。',importConfirm:'导入会取代现在所有资料，继续？',
+ importOk:'导入成功。',importFail:'导入失败：文件格式不正确，资料没有改变。',importConfirm:'导入会取代现在所有资料，继续？',importCareMate:'导入护老伴备份',importCareMateHint:'照顾者在护老伴输入药物后，可导出备份再在这里导入，不用重新输入。库存数量不会带过来（会过时），到期日和药房会写入药物备注请核对；过敏和健康备注会保留，列印药卡会显示过敏。导入前会自动留一个还原点，按错可以还原。',undoImport:'还原导入前资料',restoreHint:'导入前还原点（只存这部装置）：',restoreConfirm:'还原到导入前的资料？现在的资料会变成新还原点，可以再还原回来。',allergy:'过敏（用户自填）',importTooBig:'导入失败：文件太大（上限 5 MB），资料没有改变。',
  reminderOn:'开启页面提醒（页面开着时通知＋声音）',reminderSound:'提醒时播放声音',
  notifDenied:'浏览器未批准通知；页面开着时仍会显示大字横幅和播放声音（如已开启）。',
  demoBtn:'用示范资料试试',demoNote:'示范资料只是例子，不是医疗建议；试完可一键清除。',
@@ -392,7 +392,7 @@ const I18N = {
  historyEmpty:'No records yet.',takenAt:'Tapped taken',notTaken:'Not tapped',
  exportJson:'Export backup (JSON)',importJson:'Import backup (JSON)',exportIcs:'Export calendar (ICS)',
  backupHint:'Backup files contain health data — store them safely. Importing replaces all current data. An ICS file can go into the phone calendar for more reliable reminders.',
- importOk:'Import successful.',importFail:'Import failed: wrong file format. Nothing was changed.',importConfirm:'Importing replaces all current data. Continue?',
+ importOk:'Import successful.',importFail:'Import failed: wrong file format. Nothing was changed.',importConfirm:'Importing replaces all current data. Continue?',importCareMate:'Import CareMate backup',importCareMateHint:'After entering medicines in CareMate, export its backup and import it here instead of typing everything again. Stock counts are not carried over (they go stale); expiry date and pharmacy are written into the medicine note for checking. Allergies and health notes are kept, and allergies show on the printed card. A restore point is saved before importing, so a mistaken import can be undone.',undoImport:'Undo last import',restoreHint:'Pre-import restore point (this device only):',restoreConfirm:'Restore the data from before the last import? Current data becomes the new restore point, so you can switch back.',allergy:'Allergies (entered by user)',importTooBig:'Import failed: file too large (5 MB limit). Nothing was changed.',
  reminderOn:'Page reminders (notification + sound while page is open)',reminderSound:'Play a sound with reminders',
  notifDenied:'Notifications were not allowed. A large banner (and sound, if on) will still show while this page is open.',
  demoBtn:'Try with demo data',demoNote:'Demo data is only an example, not medical advice. Clear it any time with one tap.',
@@ -439,7 +439,7 @@ function buildICS(state,elderId,now){
   now=now||new Date();
   const elder=state.elders.find(e=>e.id===elderId);
   const stamp=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+pad(now.getUTCSeconds())+'Z';
-  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ElderMedicationCard//v1.1.0//ZH','CALSCALE:GREGORIAN'];
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ElderMedicationCard//v1.2.0//ZH','CALSCALE:GREGORIAN'];
   const mealTxt={before:'飯前',after:'飯後',with:'跟餐',any:''};
   state.meds.filter(m=>m.elderId===elderId&&m.active!==false).forEach(m=>{
     const days=(m.days&&m.days.length?m.days:[0,1,2,3,4,5,6]).slice().sort();
@@ -494,6 +494,20 @@ function exportData(state){
   copy.exportedAt=new Date().toISOString();copy.app='ElderMedicationCard';copy.version=1;
   return copy;
 }
+function sanitizeTaken(t){
+  const out={};
+  if(!t||typeof t!=='object'||Array.isArray(t))return out;
+  Object.keys(t).forEach(k=>{
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return;
+    const day=t[k];if(!day||typeof day!=='object'||Array.isArray(day))return;
+    const clean={};Object.keys(day).forEach(id=>{if(day[id])clean[String(id)]=true;});
+    if(Object.keys(clean).length)out[k]=clean;});
+  return out;}
+function makeRestorePoint(state,now){
+  return {savedAt:(now||new Date()).toISOString(),state:JSON.parse(JSON.stringify(state))};}
+function restorePointState(obj){
+  if(!obj||typeof obj!=='object'||!obj.state||typeof obj.state!=='object')throw new Error('bad-restore-point');
+  return Object.assign(defaultState(),JSON.parse(JSON.stringify(obj.state)));}
 function validateImport(obj){
   if(!obj||typeof obj!=='object')throw new Error('not-object');
   if(obj.app&&obj.app!=='ElderMedicationCard')throw new Error('wrong-app');
@@ -506,19 +520,55 @@ function validateImport(obj){
     time:/^([01]\d|2[0-3]):[0-5]\d$/.test(m.time)?m.time:'08:00',meal:['before','after','with','any'].includes(m.meal)?m.meal:'any',
     days:Array.isArray(m.days)?m.days.filter(d=>Number.isInteger(d)&&d>=0&&d<=6):[0,1,2,3,4,5,6],
     note:String(m.note||''),active:m.active!==false}));
-  s.elders=s.elders.map(e=>({id:e.id,name:String(e.name||''),note:String(e.note||'')}));
+  s.elders=s.elders.map(e=>({id:e.id,name:String(e.name||''),note:String(e.note||''),allergy:String(e.allergy||''),conditions:String(e.conditions||''),clinic:String(e.clinic||''),district:String(e.district||'')}));
   s.appointments=s.appointments.filter(a=>/^\d{4}-\d{2}-\d{2}$/.test(a.date||''))
     .map(a=>({id:a.id,elderId:String(a.elderId||''),date:a.date,time:/^([01]\d|2[0-3]):[0-5]\d$/.test(a.time)?a.time:'09:00',
       hospital:String(a.hospital||''),doctor:String(a.doctor||''),items:String(a.items||''),note:String(a.note||'')}));
   s.contacts=s.contacts.map(c=>({id:c.id,elderId:String(c.elderId||''),name:String(c.name||''),phone:String(c.phone||''),relation:String(c.relation||'')}));
   s.library=s.library.map(m=>({id:m.id,name:String(m.name||''),dose:String(m.dose||''),time:/^([01]\d|2[0-3]):[0-5]\d$/.test(m.time)?m.time:'08:00',
     meal:['before','after','with','any'].includes(m.meal)?m.meal:'any',note:String(m.note||'')}));
-  s.taken=(obj.taken&&typeof obj.taken==='object'&&!Array.isArray(obj.taken))?obj.taken:{};
+  s.taken=sanitizeTaken(obj.taken);
   s.currentElderId=s.elders.some(e=>e.id===obj.currentElderId)?obj.currentElderId:(s.elders[0]?s.elders[0].id:null);
   if(['zh-HK','zh-CN','en'].includes(obj.lang))s.lang=obj.lang;
   if(obj.reminder&&typeof obj.reminder==='object')s.reminder={enabled:!!obj.reminder.enabled,sound:obj.reminder.sound!==false};
   return s;
 }
+function importCareMate(obj){
+  if(!obj||typeof obj!=='object')throw new Error('not-object');
+  if(obj.app&&obj.app!=='CareMateHK')throw new Error('wrong-app');
+  ['elders','meds','appointments','contacts'].forEach(k=>{
+    if(obj[k]!==undefined&&!Array.isArray(obj[k]))throw new Error('bad-'+k);});
+  const L={ 'zh-HK':{expiry:'到期日',pharmacy:'藥房',dept:'科別',transport:'交通',post:'診後筆記',follow:'跟進'},
+    'zh-CN':{expiry:'到期日',pharmacy:'药房',dept:'科别',transport:'交通',post:'诊后笔记',follow:'跟进'},
+    en:{expiry:'Expiry',pharmacy:'Pharmacy',dept:'Department',transport:'Transport',post:'Post-visit notes',follow:'Follow-up'} }[obj.lang]||null;
+  const lab=L||{expiry:'到期日',pharmacy:'藥房',dept:'科別',transport:'交通',post:'診後筆記',follow:'跟進'};
+  const joinNote=(base,extra)=>[base].concat(extra.filter(Boolean)).filter(Boolean).join('；');
+  const s=defaultState();
+  s.elders=(obj.elders||[]).filter(x=>x&&typeof x==='object').map(e=>({id:String(e.id||uid()),
+    name:String(e.name||''),note:String(e.note||''),allergy:String(e.allergy||''),
+    conditions:String(e.conditions||''),clinic:String(e.clinic||''),district:String(e.district||'')}));
+  s.meds=(obj.meds||[]).filter(x=>x&&typeof x==='object').map(m=>({id:String(m.id||uid()),
+    elderId:String(m.elderId||''),name:String(m.name||''),dose:String(m.dose||''),
+    time:/^([01]\d|2[0-3]):[0-5]\d$/.test(m.time)?m.time:'08:00',
+    meal:['before','after','with','any'].includes(m.meal)?m.meal:'any',
+    days:Array.isArray(m.days)?m.days.filter(d=>Number.isInteger(d)&&d>=0&&d<=6):[0,1,2,3,4,5,6],
+    note:joinNote(String(m.note||''),[
+      /^\d{4}-\d{2}-\d{2}$/.test(m.expiry||'')?lab.expiry+' '+m.expiry:'',
+      m.pharmacy?lab.pharmacy+' '+String(m.pharmacy):'']),
+    active:m.active!==false}));
+  s.appointments=(obj.appointments||[]).filter(a=>a&&/^\d{4}-\d{2}-\d{2}$/.test(a.date||''))
+    .map(a=>({id:String(a.id||uid()),elderId:String(a.elderId||''),date:a.date,
+      time:/^([01]\d|2[0-3]):[0-5]\d$/.test(a.time)?a.time:'09:00',
+      hospital:String(a.hospital||''),doctor:String(a.doctor||''),items:String(a.items||''),
+      note:joinNote(String(a.note||''),[
+        a.dept?lab.dept+' '+String(a.dept):'',a.transport?lab.transport+' '+String(a.transport):'',
+        a.postNote?lab.post+'：'+String(a.postNote):'',a.followUp?lab.follow+'：'+String(a.followUp):''])}));
+  s.contacts=(obj.contacts||[]).filter(x=>x&&typeof x==='object').map(c=>({id:String(c.id||uid()),
+    elderId:String(c.elderId||''),name:String(c.name||''),phone:String(c.phone||''),relation:String(c.relation||'')}));
+  s.taken=sanitizeTaken(obj.taken);
+  s.currentElderId=s.elders.some(e=>e.id===obj.currentElderId)?obj.currentElderId:(s.elders[0]?s.elders[0].id:null);
+  if(['zh-HK','zh-CN','en'].includes(obj.lang))s.lang=obj.lang;
+  return s;}
 const TEMPLATES=[
  {id:'tpl1',title:{'zh-HK':'一日一次（朝早）','zh-CN':'一天一次（早上）',en:'Once daily (morning)'},
   desc:{'zh-HK':'朝早 8 點食一次','zh-CN':'早上 8 点服一次',en:'Once at 8:00 am'},
@@ -549,7 +599,7 @@ function demoState(){
   return s;
 }
 if(typeof module!=='undefined'&&module.exports){
-  module.exports={I18N,TEMPLATES,defaultState,medsForDate,nextAppointment,daysUntil,buildICS,buildVisitReport,exportData,validateImport,demoState,dateKey};
+  module.exports={I18N,TEMPLATES,defaultState,medsForDate,nextAppointment,daysUntil,buildICS,buildVisitReport,exportData,validateImport,importCareMate,sanitizeTaken,makeRestorePoint,restorePointState,demoState,dateKey};
 }
 </script>
 <script id="ui">
@@ -771,7 +821,10 @@ function renderAdvanced(){
     '<button type="button" id="exportJsonBtn">'+esc(t('exportJson'))+'</button>'+
     '<button type="button" id="importJsonBtn">'+esc(t('importJson'))+'</button>'+
     '<input type="file" id="importFile" accept="application/json,.json" class="sr-only" aria-label="'+esc(t('importJson'))+'">'+
+    '<button type="button" id="importCareMateBtn">'+esc(t('importCareMate'))+'</button>'+
+    '<input type="file" id="importCareMateFile" accept="application/json,.json" class="sr-only" aria-label="'+esc(t('importCareMate'))+'">'+
     '<button type="button" id="exportIcsBtn" class="accent">'+esc(t('exportIcs'))+'</button></div>'+
+    '<p>'+esc(t('importCareMateHint'))+'</p>'+restorePointHtml()+
     '<div style="margin-top:22px"><label><input type="checkbox" id="reminderOn" style="width:auto;min-height:auto;transform:scale(1.6);margin-right:12px"'+(state.reminder.enabled?' checked':'')+'>'+esc(t('reminderOn'))+'</label>'+
     '<label><input type="checkbox" id="reminderSound" style="width:auto;min-height:auto;transform:scale(1.6);margin-right:12px"'+(state.reminder.sound?' checked':'')+'>'+esc(t('reminderSound'))+'</label></div>'+
     '<div class="form-actions"><button type="button" id="printA4Btn2">'+esc(t('printA4'))+'</button>'+
@@ -788,6 +841,11 @@ function download(name,content,type){
   a.download=name;document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
+function restorePointHtml(){
+  let rp=null;try{rp=JSON.parse(localStorage.getItem(STORE_KEY+'.restore')||'null');}catch(e){}
+  if(!rp||!rp.savedAt)return '';
+  return '<p>'+esc(t('restoreHint'))+esc(String(rp.savedAt).slice(0,16).replace('T',' '))+'</p>'+
+    '<div class="form-actions"><button type="button" id="undoImportBtn">'+esc(t('undoImport'))+'</button></div>';}
 function bindAdvanced(){
   const e=elder();const cur=e?e.id:null;
   const on=(sel,ev,fn)=>document.querySelectorAll(sel).forEach(el=>el.addEventListener(ev,()=>fn(el)));
@@ -864,15 +922,30 @@ function bindAdvanced(){
     JSON.stringify(exportData(state),null,2),'application/json');
   const ei=$('#exportIcsBtn');if(ei)ei.onclick=()=>download('elder-medication-'+dateKey(new Date())+'.ics',
     buildICS(state,cur),'text/calendar;charset=utf-8');
-  const ib=$('#importJsonBtn'),file=$('#importFile');
-  if(ib&&file){ib.onclick=()=>file.click();
+  const doImport=(file,fn)=>{
+    if(!file)return;
     file.onchange=()=>{const f=file.files[0];if(!f)return;
+      if(f.size>5*1024*1024){alert(t('importTooBig'));file.value='';return;}
       f.text().then(txt=>{
         let obj;try{obj=JSON.parse(txt);}catch(err){alert(t('importFail'));return;}
         if(!confirm(t('importConfirm')))return;
-        try{const lang=state.lang,font=state.font;state=validateImport(obj);state.lang=lang;state.font=font;state.mode='advanced';save();render();announce(t('importOk'));}
+        try{const imported=fn(obj);
+          try{localStorage.setItem(STORE_KEY+'.restore',JSON.stringify(makeRestorePoint(state)));}catch(e){}
+          const lang=state.lang,font=state.font;state=imported;state.lang=lang;state.font=font;state.mode='advanced';save();render();announce(t('importOk'));}
         catch(err){alert(t('importFail'));}
-      });};}
+      });};};
+  const ib=$('#importJsonBtn'),file=$('#importFile');
+  if(ib&&file){ib.onclick=()=>file.click();doImport(file,validateImport);}
+  const cb=$('#importCareMateBtn'),cfile=$('#importCareMateFile');
+  if(cb&&cfile){cb.onclick=()=>cfile.click();doImport(cfile,importCareMate);}
+  const ub=$('#undoImportBtn');
+  if(ub)ub.onclick=()=>{
+    if(!confirm(t('restoreConfirm')))return;
+    try{const raw=localStorage.getItem(STORE_KEY+'.restore');if(!raw)return;
+      const prev=restorePointState(JSON.parse(raw));
+      try{localStorage.setItem(STORE_KEY+'.restore',JSON.stringify(makeRestorePoint(state)));}catch(e){}
+      const lang=state.lang,font=state.font;state=prev;state.lang=lang;state.font=font;state.mode='advanced';save();render();announce(t('importOk'));}
+    catch(err){alert(t('importFail'));}};
   const ro=$('#reminderOn');
   if(ro)ro.onchange=async()=>{state.reminder.enabled=ro.checked;save();
     if(ro.checked&&'Notification' in window&&Notification.permission==='default'){
@@ -922,6 +995,7 @@ function printCard(size){
   $('#printArea').innerHTML=
     '<h1>'+esc(t('printTitle'))+(e?' — '+esc(e.name):'')+'</h1>'+
     '<div class="pdate">'+dateKey(now)+' '+esc(t('weekday')[now.getDay()])+'</div>'+
+    (e&&e.allergy?'<div class="pbig"><strong>'+esc(t('allergy'))+'：'+esc(e.allergy)+'</strong></div>':'')+
     '<table><thead><tr><th>'+esc(t('time'))+'</th><th>'+esc(t('todayMeds'))+'</th><th>✓</th></tr></thead><tbody>'+
     (meds.length?meds.map(m=>'<tr><td>'+esc(m.time)+'<small>'+esc(mealTxt(m.meal))+'</small></td>'+
       '<td>'+esc(m.name)+' '+esc(m.dose)+(m.note?'<small>'+esc(m.note)+'</small>':'')+'</td><td>☐</td></tr>').join('')
@@ -979,14 +1053,14 @@ $('#clearAllBtn').onclick=()=>{if(!confirm(t('clearConfirm')))return;
   try{localStorage.removeItem(STORE_KEY);}catch(e){}
   save();render();announce(t('cleared'));};
 render();
-window.__EMC__={getState:()=>state,medsForDate,nextAppointment,buildICS,buildVisitReport,validateImport,exportData};
+window.__EMC__={getState:()=>state,medsForDate,nextAppointment,buildICS,buildVisitReport,validateImport,importCareMate,exportData};
 })();
 </script>
 
 <!-- update-check:start -->
 <script>
 (function(){try{
-var CUR="1.1.0",REPO="matthewksc1219/elder-care-card",REMOTE=0;
+var CUR="1.2.0",REPO="matthewksc1219/elder-care-card",REMOTE=0;
 var K="uc2_"+REPO.replace(/\W/g,"_");
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(K+k);localStorage.setItem(K+k,v)}catch(e){return null}}
 function lang(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/lang|locale|language/i.test(k)){var v=localStorage.getItem(k)||"";if(/en/i.test(v))return"en";if(/hans|zh-cn|sc/i.test(v))return"zh-Hans";if(/hant|zh/i.test(v))return"zh-Hant"}}}catch(e){}

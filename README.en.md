@@ -1,4 +1,4 @@
-# Elder Med Card — Elder Medication & Appointment Card v1.1.0
+# Elder Med Card — Elder Medication & Appointment Card v1.2.0
 
 Large-print view of "what medicine today, when is the next appointment, who to call in an emergency",
 with a printable fridge card. Single-file offline web tool: no account, no ads, no tracking,
@@ -42,4 +42,5 @@ Status: private pilot, not publicly deployed, no payments. Name/trademark not ye
 ## License
 
 MIT License — open source, free for anyone to use. See [LICENSE](LICENSE).
+- **CareMate two-way import (v1.2.0)**: caregiver backup section imports a CareMate HK backup so medicines need not be retyped; stock counts are not carried over (they go stale), expiry/pharmacy go into the medicine note, allergies and health notes are kept (allergies print on the card). A restore point is saved before importing; import files are capped at 5 MB.
 - **One-page visit report (v1.1.0)**: in caregiver mode, one tap summarises current medicines, next appointment and the last 14 days of “Taken” taps; copy, download as text, or print for the doctor. Generated on-device, never uploaded, excludes contact phone numbers, and honestly notes taps do not prove doses were taken.

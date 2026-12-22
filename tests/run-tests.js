@@ -136,5 +136,31 @@ ok(A.buildVisitReport(rs,rid,'zh-CN',rnow).includes('复诊一页报告'),'repor
 ok(A.buildVisitReport(A.defaultState(),null,'zh-HK',rnow).includes('未有設定藥物'),'report empty state');
 ok(!rep.includes('00000000'),'report excludes contact phone (privacy minimisation)');
 
+
+console.log('== CareMate import + restore point ==');
+const cmBackup={app:'CareMateHK',version:1,lang:'zh-HK',currentElderId:'e-cm',
+ elders:[{id:'e-cm',name:'婆婆',note:'',allergy:'青霉素',conditions:'血壓跟進',clinic:'示範醫院',district:'沙田區'}],
+ meds:[{id:'m-cm',elderId:'e-cm',name:'藥甲',dose:'1 粒',time:'08:00',meal:'after',days:[0,1,2,3,4,5,6],note:'',active:true,stock:28,expiry:'2027-06-01',pharmacy:'示範藥房'}],
+ appointments:[{id:'a-cm',elderId:'e-cm',date:'2027-01-05',time:'09:30',hospital:'醫院',dept:'內科',doctor:'醫生',items:'身份證',transport:'的士',note:'',postNote:'照抄指示',followUp:'抽血'}],
+ contacts:[{id:'c-cm',elderId:'e-cm',name:'仔',phone:'12345678',relation:'家人'}],
+ taken:{'2026-12-22':{'m-cm':true,'bad':false},'not-a-date':{'m-cm':true},'2026-12-21':'nope'}};
+const cmIn=A.importCareMate(cmBackup);
+eq(cmIn.elders[0].allergy,'青霉素','CareMate allergy preserved');
+eq(cmIn.elders[0].clinic,'示範醫院','CareMate clinic preserved');
+ok(cmIn.meds[0].note.includes('到期日 2027-06-01')&&cmIn.meds[0].note.includes('示範藥房'),'expiry+pharmacy into med note');
+ok(!('stock' in cmIn.meds[0]),'stale stock not carried over');
+ok(cmIn.appointments[0].note.includes('內科')&&cmIn.appointments[0].note.includes('照抄指示'),'dept+postNote into appt note');
+eq(cmIn.taken,{'2026-12-22':{'m-cm':true}},'taken sanitised (bad keys/values dropped)');
+eq(cmIn.currentElderId,'e-cm','CareMate current elder preserved');
+threw=false;try{A.importCareMate({app:'ElderMedicationCard'});}catch(e){threw=true;}
+ok(threw,'own backup rejected by CareMate importer');
+const cmRound=A.validateImport(JSON.parse(JSON.stringify(A.exportData(cmIn))));
+eq(cmRound.elders[0].allergy,'青霉素','allergy survives Elder export/import round-trip');
+const rp=A.makeRestorePoint(cmIn,new Date(2026,11,22,20,30));
+eq(A.restorePointState(rp).meds[0].name,'藥甲','restore point restores meds');
+threw=false;try{A.restorePointState({nope:1});}catch(e){threw=true;}
+ok(threw,'bad restore point rejected');
+for(const l of ['zh-HK','zh-CN','en'])ok(A.I18N[l].importCareMate&&A.I18N[l].undoImport&&A.I18N[l].allergy,l+' import/restore i18n present');
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
