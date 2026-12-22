@@ -2,7 +2,7 @@
 <html lang="zh-Hant-HK">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>安心藥卡 Elder Med Card — 長者覆診食藥大字卡</title>
 <meta name="description" content="大字顯示今日食藥時間、覆診日期同緊急聯絡，可列印貼雪櫃。資料只存本機，唔上傳。只係提醒備忘，唔提供醫療建議，請跟醫生指示。">
 <meta name="theme-color" content="#0b5d54">
@@ -151,6 +151,25 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
   @page{margin:14mm}
 }
 </style>
+<style id="overflow-guard">
+/* 移動端溢出防護（2026-12-19 統一標準）：唔畀任何元素撐闊頁面 */
+html,body{overflow-x:clip;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,video,canvas,svg,iframe{max-width:100%}
+img,video{height:auto}
+pre{max-width:100%;overflow-x:auto}
+table{max-width:100%}
+input,select,textarea{max-width:100%}
+input[type="file"]{width:100%}
+label{max-width:100%}
+.modalbox,.dialog,[role="dialog"]{max-width:calc(100vw - 24px)}
+.bottom-nav,.bottomnav,.tabbar{padding-bottom:env(safe-area-inset-bottom)}
+@media (max-width:768px){
+  input,select,textarea{font-size:max(16px,1em) !important} /* 防 iOS 聚焦自動放大 */
+  header,.topbar,.headtools{flex-wrap:wrap}
+  .table-wrap,.table-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">跳去主要內容</a>
@@ -225,7 +244,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
     <p data-i18n="privacy">私隱：所有資料只存喺你部裝置（瀏覽器 localStorage），唔上傳、唔追蹤、無廣告。匯出檔案包含健康資料，請小心保管。換裝置或清除瀏覽器資料前，請先備份匯出。</p>
     <div class="row">
       <button type="button" class="small danger" id="clearAllBtn" data-i18n="clearAll">一鍵清除所有資料</button>
-      <span id="versionTag">v1.0.0 · ElderMedicationCard</span>
+      <span id="versionTag">v1.1.0 · ElderMedicationCard</span>
     </div>
   </footer>
 </div>
@@ -281,7 +300,11 @@ const I18N = {
  weekday:['星期日','星期一','星期二','星期三','星期四','星期五','星期六'],
  dayShort:['日','一','二','三','四','五','六'],everyDay:'每日',
  copyMed:'複製',libraryHint:'藥物庫：將常用藥物存做範本，下次一撳加入（記得核對劑量）。',
- saveToLib:'存入藥物庫',libEmpty:'藥物庫未有嘢。喺藥物清單撳「存入藥物庫」。',addFromLib:'加入',libAdded:'已由藥物庫加入，請核對時間同劑量。'
+ saveToLib:'存入藥物庫',libEmpty:'藥物庫未有嘢。喺藥物清單撳「存入藥物庫」。',addFromLib:'加入',libAdded:'已由藥物庫加入，請核對時間同劑量。',
+ reportTitle:'覆診一頁報告',reportHint:'覆診前一撳整理：而家食緊嘅藥、下次覆診、最近 14 日撳「食咗」紀錄。報告喺裝置本機生成、唔上傳；入面有健康資料，分享前請諗清楚俾邊個睇。',
+ copyReport:'複製報告',downloadReport:'下載報告（文字檔）',printReport:'列印報告',reportCopied:'報告已複製，可以貼俾醫生或家人睇。',reportCopyFail:'複製唔到，請改用下載或列印。',
+ reportMeds:'而家食緊嘅藥',reportHistory:'最近 14 日紀錄',reportGenerated:'報告日期',reportNoMeds:'未有設定藥物。',
+ reportCount:'撳咗「食咗」{a}／應食 {b} 次',reportCaveat:'注意：紀錄只係有冇撳「食咗」，唔代表真係食咗；報告只係備忘，唔係醫療建議，請跟醫生同藥劑師指示。'
 },
 'zh-CN':{
  skip:'跳到主要内容',appTitle:'安心药卡',appSub:'今天吃什么药 · 何时复诊 · 一眼看清',
@@ -328,7 +351,11 @@ const I18N = {
  weekday:['星期日','星期一','星期二','星期三','星期四','星期五','星期六'],
  dayShort:['日','一','二','三','四','五','六'],everyDay:'每日',
  copyMed:'复制',libraryHint:'药物库：将常用药物存为范本，下次一键加入（记得核对剂量）。',
- saveToLib:'存入药物库',libEmpty:'药物库尚无内容。在药物清单点「存入药物库」。',addFromLib:'加入',libAdded:'已从药物库加入，请核对时间和剂量。'
+ saveToLib:'存入药物库',libEmpty:'药物库尚无内容。在药物清单点「存入药物库」。',addFromLib:'加入',libAdded:'已从药物库加入，请核对时间和剂量。',
+ reportTitle:'复诊一页报告',reportHint:'复诊前一键整理：现在服用的药、下次复诊、最近 14 天点「已服」记录。报告在本机生成、不上传；里面有健康资料，分享前请想清楚给谁看。',
+ copyReport:'复制报告',downloadReport:'下载报告（文字档）',printReport:'打印报告',reportCopied:'报告已复制，可以贴给医生或家人看。',reportCopyFail:'复制不到，请改用下载或打印。',
+ reportMeds:'现在服用的药',reportHistory:'最近 14 天记录',reportGenerated:'报告日期',reportNoMeds:'尚未设置药物。',
+ reportCount:'点了「已服」{a}／应服 {b} 次',reportCaveat:'注意：记录只是有没有点「已服」，不代表真的服了；报告只是备忘，不是医疗建议，请遵照医生和药剂师指示。'
 },
 'en':{
  skip:'Skip to main content',appTitle:'Elder Med Card',appSub:'Today\u2019s medicine · Next appointment · At a glance',
@@ -375,7 +402,11 @@ const I18N = {
  weekday:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
  dayShort:['Su','Mo','Tu','We','Th','Fr','Sa'],everyDay:'Every day',
  copyMed:'Copy',libraryHint:'Medicine library: save common medicines as templates to add in one tap (always re-check the dose).',
- saveToLib:'Save to library',libEmpty:'Library is empty. Use “Save to library” in the medicine list.',addFromLib:'Add',libAdded:'Added from library. Please check the time and dose.'
+ saveToLib:'Save to library',libEmpty:'Library is empty. Use “Save to library” in the medicine list.',addFromLib:'Add',libAdded:'Added from library. Please check the time and dose.',
+ reportTitle:'One-page visit report',reportHint:'One tap before an appointment: current medicines, next appointment, and the last 14 days of “Taken” taps. Generated on this device, never uploaded. It contains health data — think about who you share it with.',
+ copyReport:'Copy report',downloadReport:'Download report (text)',printReport:'Print report',reportCopied:'Report copied — you can paste it for the doctor or family.',reportCopyFail:'Copy failed. Please download or print instead.',
+ reportMeds:'Current medicines',reportHistory:'Last 14 days',reportGenerated:'Report date',reportNoMeds:'No medicines set up.',
+ reportCount:'Tapped “Taken” {a} of {b} scheduled doses',reportCaveat:'Note: this only records whether “Taken” was tapped — it does not prove a dose was taken. This report is a memo, not medical advice. Follow your doctor and pharmacist.'
 }};
 
 /* ================= Pure logic (testable) ================= */
@@ -408,7 +439,7 @@ function buildICS(state,elderId,now){
   now=now||new Date();
   const elder=state.elders.find(e=>e.id===elderId);
   const stamp=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+pad(now.getUTCSeconds())+'Z';
-  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ElderMedicationCard//v1.0.0//ZH','CALSCALE:GREGORIAN'];
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ElderMedicationCard//v1.1.0//ZH','CALSCALE:GREGORIAN'];
   const mealTxt={before:'飯前',after:'飯後',with:'跟餐',any:''};
   state.meds.filter(m=>m.elderId===elderId&&m.active!==false).forEach(m=>{
     const days=(m.days&&m.days.length?m.days:[0,1,2,3,4,5,6]).slice().sort();
@@ -433,6 +464,30 @@ function buildICS(state,elderId,now){
   });
   lines.push('END:VCALENDAR');
   return lines.join('\r\n')+'\r\n';
+}
+function buildVisitReport(state,elderId,lang,now){
+  now=now||new Date();const L=I18N[lang]||I18N['zh-HK'];
+  const elder=state.elders.find(e=>e.id===elderId);
+  const meal={before:L.mealBefore,after:L.mealAfter,with:L.mealWith,any:L.mealAny};
+  const meds=state.meds.filter(m=>m.elderId===elderId&&m.active!==false)
+    .slice().sort((a,b)=>a.time.localeCompare(b.time)||a.name.localeCompare(b.name));
+  const daysTxt=ds=>(!ds||ds.length===7)?L.everyDay:ds.slice().sort().map(d=>L.dayShort[d]).join('、');
+  const lines=[L.reportTitle+(elder?' — '+elder.name:''),L.reportGenerated+': '+dateKey(now)+' '+L.weekday[now.getDay()],'',
+    '【'+L.reportMeds+'】'];
+  if(meds.length)meds.forEach(m=>lines.push('- '+m.time+' '+m.name+' '+m.dose+'（'+(meal[m.meal]||meal.any)+'；'+daysTxt(m.days)+'）'+(m.note?' — '+m.note:'')));
+  else lines.push(L.reportNoMeds);
+  const appt=nextAppointment(state,elderId,now);
+  lines.push('','【'+L.nextAppt+'】',
+    appt?appt.date+' '+appt.time+' '+appt.hospital+(appt.doctor?' · '+appt.doctor:'')+(appt.items?'\n'+L.bring+appt.items:''):L.noAppt);
+  let totA=0,totB=0;const perMed=[];
+  meds.forEach(m=>{let a=0,b=0;
+    for(let i=13;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);
+      if(Array.isArray(m.days)&&m.days.includes(d.getDay())){b++;if((state.taken[dateKey(d)]||{})[m.id])a++;}}
+    totA+=a;totB+=b;perMed.push('- '+m.time+' '+m.name+': '+L.reportCount.replace('{a}',a).replace('{b}',b));});
+  lines.push('','【'+L.reportHistory+'】',L.reportCount.replace('{a}',totA).replace('{b}',totB));
+  perMed.forEach(x=>lines.push(x));
+  lines.push('',L.reportCaveat);
+  return lines.join('\n');
 }
 function exportData(state){
   const copy=JSON.parse(JSON.stringify(state));
@@ -494,7 +549,7 @@ function demoState(){
   return s;
 }
 if(typeof module!=='undefined'&&module.exports){
-  module.exports={I18N,TEMPLATES,defaultState,medsForDate,nextAppointment,daysUntil,buildICS,exportData,validateImport,demoState,dateKey};
+  module.exports={I18N,TEMPLATES,defaultState,medsForDate,nextAppointment,daysUntil,buildICS,buildVisitReport,exportData,validateImport,demoState,dateKey};
 }
 </script>
 <script id="ui">
@@ -702,7 +757,12 @@ function renderAdvanced(){
       meds.map(m=>esc(m.time+' '+m.name)+'：'+(tk[m.id]?'✓ '+esc(t('takenAt')):'— '+esc(t('notTaken')))).join('<br>')+'</span></li>';
   }
   html+='<details class="group"><summary>'+esc(t('secHistory'))+'</summary><div class="body"><p>'+esc(t('historyHint'))+'</p>'+
-    (hist?'<ul class="list">'+hist+'</ul>':'<p class="empty">'+esc(t('historyEmpty'))+'</p>')+'</div></details>';
+    (hist?'<ul class="list">'+hist+'</ul>':'<p class="empty">'+esc(t('historyEmpty'))+'</p>')+
+    '<h3 style="margin-top:26px">'+esc(t('reportTitle'))+'</h3><p>'+esc(t('reportHint'))+'</p>'+
+    '<div class="form-actions"><button type="button" id="copyReportBtn" class="primary">'+esc(t('copyReport'))+'</button>'+
+    '<button type="button" id="downloadReportBtn">'+esc(t('downloadReport'))+'</button>'+
+    '<button type="button" id="printReportBtn">'+esc(t('printReport'))+'</button></div>'+
+    '</div></details>';
 
   /* Backup / reminder */
   html+='<details class="group"><summary>'+esc(t('secBackup'))+'</summary><div class="body">'+
@@ -820,6 +880,19 @@ function bindAdvanced(){
       if(p!=='granted')announce(t('notifDenied'));
     }else if(ro.checked&&(!('Notification' in window)||Notification.permission!=='granted'))announce(t('notifDenied'));};
   const rs=$('#reminderSound');if(rs)rs.onchange=()=>{state.reminder.sound=rs.checked;save();};
+  const cr=$('#copyReportBtn');if(cr)cr.onclick=async()=>{
+    const txt=buildVisitReport(state,cur,state.lang);
+    try{await navigator.clipboard.writeText(txt);announce(t('reportCopied'));}
+    catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+      let ok=false;try{ok=document.execCommand('copy');}catch(e2){}ta.remove();
+      announce(ok?t('reportCopied'):t('reportCopyFail'));}};
+  const dr=$('#downloadReportBtn');if(dr)dr.onclick=()=>download('elder-visit-report-'+dateKey(new Date())+'.txt',
+    buildVisitReport(state,cur,state.lang),'text/plain;charset=utf-8');
+  const pr=$('#printReportBtn');if(pr)pr.onclick=()=>{
+    document.body.classList.remove('print-card');
+    $('#printArea').innerHTML='<pre style="font-size:16pt;line-height:1.6;white-space:pre-wrap;font-family:inherit">'+
+      esc(buildVisitReport(state,cur,state.lang))+'</pre>';
+    window.print();};
   const p1=$('#printA4Btn2');if(p1)p1.onclick=()=>printCard('a4');
   const p2=$('#printCardBtn2');if(p2)p2.onclick=()=>printCard('card');
 }
@@ -906,14 +979,14 @@ $('#clearAllBtn').onclick=()=>{if(!confirm(t('clearConfirm')))return;
   try{localStorage.removeItem(STORE_KEY);}catch(e){}
   save();render();announce(t('cleared'));};
 render();
-window.__EMC__={getState:()=>state,medsForDate,nextAppointment,buildICS,validateImport,exportData};
+window.__EMC__={getState:()=>state,medsForDate,nextAppointment,buildICS,buildVisitReport,validateImport,exportData};
 })();
 </script>
 
 <!-- update-check:start -->
 <script>
 (function(){try{
-var CUR="1.0.0",REPO="matthewksc1219/elder-care-card",REMOTE=0;
+var CUR="1.1.0",REPO="matthewksc1219/elder-care-card",REMOTE=0;
 var K="uc2_"+REPO.replace(/\W/g,"_");
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(K+k);localStorage.setItem(K+k,v)}catch(e){return null}}
 function lang(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/lang|locale|language/i.test(k)){var v=localStorage.getItem(k)||"";if(/en/i.test(v))return"en";if(/hans|zh-cn|sc/i.test(v))return"zh-Hans";if(/hant|zh/i.test(v))return"zh-Hant"}}}catch(e){}

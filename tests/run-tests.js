@@ -121,5 +121,20 @@ ok(html.includes('@media print'), 'print stylesheet present');
 ok(html.includes('speechSynthesis'), 'read-aloud present');
 ok(html.includes('aria-pressed') && html.includes('aria-live') && html.includes('skip'), 'aria basics present');
 
+console.log('== visit report ==');
+const rs=A.demoState(); const rid=rs.elders[0].id; const rnow=new Date(2026,11,22);
+rs.taken[Object.keys(rs.taken)[0]||'2026-12-22']={}; // ensure object
+rs.taken['2026-12-22']={[rs.meds[0].id]:'2026-12-22T08:01:00'};
+rs.taken['2026-12-21']={[rs.meds[0].id]:'x',[rs.meds[1].id]:'x'};
+rs.taken['2026-12-01']={[rs.meds[0].id]:'old'}; // outside 14d window (Dec 9-22)
+const rep=A.buildVisitReport(rs,rid,'zh-HK',rnow);
+ok(rep.includes('覆診一頁報告')&&rep.includes('示範藥 A'),'report title + meds zh-HK');
+ok(rep.includes('撳咗「食咗」3／應食 42 次'),'report total 3/42 in 14d window (got: '+rep.split('\n').filter(x=>x.includes('應食'))[0]+')');
+ok(rep.includes('唔代表真係食咗'),'report honest caveat');
+ok(A.buildVisitReport(rs,rid,'en',rnow).includes('One-page visit report'),'report en');
+ok(A.buildVisitReport(rs,rid,'zh-CN',rnow).includes('复诊一页报告'),'report zh-CN');
+ok(A.buildVisitReport(A.defaultState(),null,'zh-HK',rnow).includes('未有設定藥物'),'report empty state');
+ok(!rep.includes('00000000'),'report excludes contact phone (privacy minimisation)');
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

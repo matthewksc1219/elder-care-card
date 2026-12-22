@@ -1,10 +1,10 @@
 {
-  "version": "1.0.0",
-  "released": "2026-12-19",
+  "version": "1.1.0",
+  "released": "2026-12-22",
   "url": "https://github.com/matthewksc1219/elder-care-card",
   "notes": {
-    "zh-Hant": "加入新版本提示：發現更新會溫和提醒，可稍後或跳過。",
-    "zh-Hans": "加入新版本提示：发现更新会温和提醒，可稍后或跳过。",
-    "en": "Adds gentle update notifications with remind-later and skip options."
+    "zh-Hant": "新增覆診一頁報告：而家食緊嘅藥、下次覆診、最近14日紀錄，一撳複製／下載／列印，本機生成唔上傳。",
+    "zh-Hans": "新增复诊一页报告：现在服用的药、下次复诊、最近14天记录，一键复制／下载／打印，本机生成不上传。",
+    "en": "Adds a one-page visit report: current medicines, next appointment and last 14 days, copy/download/print, generated on-device."
   }
 }
