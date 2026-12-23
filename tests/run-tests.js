@@ -7,7 +7,8 @@ const vm = require('vm');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const m = html.match(/<script id="app">([\s\S]*?)<\/script>/);
 if (!m) { console.error('FAIL: app script not found'); process.exit(1); }
-const sandbox = { module: { exports: {} }, console };
+const sandbox = { module: { exports: {} }, console,
+  crypto: require('crypto').webcrypto, TextEncoder, TextDecoder, btoa, atob };
 vm.createContext(sandbox);
 vm.runInContext(m[1], sandbox);
 const A = sandbox.module.exports;
@@ -162,5 +163,23 @@ threw=false;try{A.restorePointState({nope:1});}catch(e){threw=true;}
 ok(threw,'bad restore point rejected');
 for(const l of ['zh-HK','zh-CN','en'])ok(A.I18N[l].importCareMate&&A.I18N[l].undoImport&&A.I18N[l].allergy,l+' import/restore i18n present');
 
-console.log('\n' + pass + ' passed, ' + fail + ' failed');
-process.exit(fail ? 1 : 0);
+console.log('== encrypted backup ==');
+(async()=>{
+  const plain=A.exportData(A.demoState());
+  const env=await A.encryptBackup(plain,'correct horse battery');
+  ok(A.isEncryptedBackup(env)&&env.cipher==='AES-GCM-256'&&env.iterations>=100000,'encrypted envelope params');
+  ok(!JSON.stringify(env).includes('示範藥'),'no plaintext medicine name in encrypted file');
+  const back=await A.decryptBackup(env,'correct horse battery');
+  eq(back.app,'ElderMedicationCard','decrypt round-trip');
+  let bad=false;try{await A.decryptBackup(env,'wrong password here');}catch(e){bad=true;}
+  ok(bad,'wrong password rejected');
+  const tampered=JSON.parse(JSON.stringify(env));
+  tampered.data=(tampered.data[0]==='A'?'B':'A')+tampered.data.slice(1);
+  bad=false;try{await A.decryptBackup(tampered,'correct horse battery');}catch(e){bad=true;}
+  ok(bad,'tampered file rejected');
+  bad=false;try{await A.encryptBackup(plain,'short');}catch(e){bad=true;}
+  ok(bad,'short password rejected');
+  for(const l of ['zh-HK','zh-CN','en'])ok(A.I18N[l].encExport&&A.I18N[l].encHint&&A.I18N[l].encWrong,l+' encrypted-backup i18n present');
+  console.log('\n' + pass + ' passed, ' + fail + ' failed');
+  process.exit(fail ? 1 : 0);
+})();

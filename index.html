@@ -244,7 +244,7 @@ label{max-width:100%}
     <p data-i18n="privacy">私隱：所有資料只存喺你部裝置（瀏覽器 localStorage），唔上傳、唔追蹤、無廣告。匯出檔案包含健康資料，請小心保管。換裝置或清除瀏覽器資料前，請先備份匯出。</p>
     <div class="row">
       <button type="button" class="small danger" id="clearAllBtn" data-i18n="clearAll">一鍵清除所有資料</button>
-      <span id="versionTag">v1.2.0 · ElderMedicationCard</span>
+      <span id="versionTag">v1.3.0 · ElderMedicationCard</span>
     </div>
   </footer>
 </div>
@@ -290,7 +290,7 @@ const I18N = {
  historyEmpty:'未有紀錄。',takenAt:'已撳食咗',notTaken:'未撳',
  exportJson:'匯出備份（JSON）',importJson:'匯入備份（JSON）',exportIcs:'匯出日曆（ICS）',
  backupHint:'備份檔包含健康資料，請存喺安全地方。匯入會取代而家所有資料。ICS 可以加入手機日曆，提醒會可靠啲。',
- importOk:'匯入成功。',importFail:'匯入失敗：檔案唔啱格式，資料無改變。',importConfirm:'匯入會取代而家所有資料，繼續？',importCareMate:'匯入護老伴備份',importCareMateHint:'照顧者喺護老伴入好藥物後，可以匯出備份再喺度匯入，唔使重新打一次。庫存數量唔會帶過嚟（會過時），到期日同藥房會寫入藥物備註請核對；過敏同健康備註會保留，列印藥卡會顯示過敏。匯入前會自動留一個還原點，撳錯可以還原。',undoImport:'還原匯入前資料',restoreHint:'匯入前還原點（只存呢部裝置）：',restoreConfirm:'還原去匯入前嘅資料？而家嘅資料會變成新還原點，可以再還原返。',allergy:'過敏（用戶自填）',importTooBig:'匯入失敗：檔案太大（上限 5 MB），資料無改變。',
+ importOk:'匯入成功。',importFail:'匯入失敗：檔案唔啱格式，資料無改變。',importConfirm:'匯入會取代而家所有資料，繼續？',importCareMate:'匯入護老伴備份',importCareMateHint:'照顧者喺護老伴入好藥物後，可以匯出備份再喺度匯入，唔使重新打一次。庫存數量唔會帶過嚟（會過時），到期日同藥房會寫入藥物備註請核對；過敏同健康備註會保留，列印藥卡會顯示過敏。匯入前會自動留一個還原點，撳錯可以還原。',undoImport:'還原匯入前資料',restoreHint:'匯入前還原點（只存呢部裝置）：',restoreConfirm:'還原去匯入前嘅資料？而家嘅資料會變成新還原點，可以再還原返。',allergy:'過敏（用戶自填）',importTooBig:'匯入失敗：檔案太大（上限 5 MB），資料無改變。',encExport:'匯出加密備份（密碼保護）',encPassword:'備份密碼（最少 8 個字）',encHint:'加密備份用密碼鎖住檔案（AES-GCM），就算俾人攞到檔案都睇唔到內容。密碼唔會儲存、唔會上傳；唔記得密碼就開唔返個檔案，我哋都幫唔到。匯入加密備份前，先喺下面填返密碼。護老伴同安心藥卡嘅加密備份可以互通匯入。',encTooShort:'密碼太短：最少 8 個字，建議用一句你記得嘅說話。',encNeedPassword:'呢個係加密備份：請先喺備份區填密碼，再撳多次匯入。',encWrong:'匯入失敗：密碼唔啱或者檔案損壞，資料無改變。',encNoCrypto:'呢個瀏覽器唔支援加密（需要安全連線 https 或本機檔案），請改用普通備份並小心保管。',encDone:'加密備份已匯出。請記住密碼，唔好同檔案放埋一齊。',
  reminderOn:'開頁面提醒（頁面開住時通知＋聲音）',reminderSound:'提醒時播聲',
  notifDenied:'瀏覽器未批准通知；頁面開住時仍會顯示大字橫額同播聲（如果開咗）。',
  demoBtn:'用示範資料試下',demoNote:'示範資料只係例子，唔係醫療建議；試完可以一鍵清除。',
@@ -341,7 +341,7 @@ const I18N = {
  historyEmpty:'尚无记录。',takenAt:'已点已服',notTaken:'未点',
  exportJson:'导出备份（JSON）',importJson:'导入备份（JSON）',exportIcs:'导出日历（ICS）',
  backupHint:'备份文件包含健康资料，请存放在安全地方。导入会取代现在所有资料。ICS 可加入手机日历，提醒更可靠。',
- importOk:'导入成功。',importFail:'导入失败：文件格式不正确，资料没有改变。',importConfirm:'导入会取代现在所有资料，继续？',importCareMate:'导入护老伴备份',importCareMateHint:'照顾者在护老伴输入药物后，可导出备份再在这里导入，不用重新输入。库存数量不会带过来（会过时），到期日和药房会写入药物备注请核对；过敏和健康备注会保留，列印药卡会显示过敏。导入前会自动留一个还原点，按错可以还原。',undoImport:'还原导入前资料',restoreHint:'导入前还原点（只存这部装置）：',restoreConfirm:'还原到导入前的资料？现在的资料会变成新还原点，可以再还原回来。',allergy:'过敏（用户自填）',importTooBig:'导入失败：文件太大（上限 5 MB），资料没有改变。',
+ importOk:'导入成功。',importFail:'导入失败：文件格式不正确，资料没有改变。',importConfirm:'导入会取代现在所有资料，继续？',importCareMate:'导入护老伴备份',importCareMateHint:'照顾者在护老伴输入药物后，可导出备份再在这里导入，不用重新输入。库存数量不会带过来（会过时），到期日和药房会写入药物备注请核对；过敏和健康备注会保留，列印药卡会显示过敏。导入前会自动留一个还原点，按错可以还原。',undoImport:'还原导入前资料',restoreHint:'导入前还原点（只存这部装置）：',restoreConfirm:'还原到导入前的资料？现在的资料会变成新还原点，可以再还原回来。',allergy:'过敏（用户自填）',importTooBig:'导入失败：文件太大（上限 5 MB），资料没有改变。',encExport:'导出加密备份（密码保护）',encPassword:'备份密码（最少 8 个字）',encHint:'加密备份用密码锁住文件（AES-GCM），就算别人拿到文件也看不到内容。密码不会储存、不会上传；忘记密码就打不开文件，我们也帮不了。导入加密备份前，先在下面填密码。护老伴和安心药卡的加密备份可以互通导入。',encTooShort:'密码太短：最少 8 个字，建议用一句你记得的话。',encNeedPassword:'这是加密备份：请先在备份区填密码，再按一次导入。',encWrong:'导入失败：密码不对或文件损坏，资料没有改变。',encNoCrypto:'这个浏览器不支持加密（需要安全连接 https 或本机文件），请改用普通备份并小心保管。',encDone:'加密备份已导出。请记住密码，不要和文件放在一起。',
  reminderOn:'开启页面提醒（页面开着时通知＋声音）',reminderSound:'提醒时播放声音',
  notifDenied:'浏览器未批准通知；页面开着时仍会显示大字横幅和播放声音（如已开启）。',
  demoBtn:'用示范资料试试',demoNote:'示范资料只是例子，不是医疗建议；试完可一键清除。',
@@ -392,7 +392,7 @@ const I18N = {
  historyEmpty:'No records yet.',takenAt:'Tapped taken',notTaken:'Not tapped',
  exportJson:'Export backup (JSON)',importJson:'Import backup (JSON)',exportIcs:'Export calendar (ICS)',
  backupHint:'Backup files contain health data — store them safely. Importing replaces all current data. An ICS file can go into the phone calendar for more reliable reminders.',
- importOk:'Import successful.',importFail:'Import failed: wrong file format. Nothing was changed.',importConfirm:'Importing replaces all current data. Continue?',importCareMate:'Import CareMate backup',importCareMateHint:'After entering medicines in CareMate, export its backup and import it here instead of typing everything again. Stock counts are not carried over (they go stale); expiry date and pharmacy are written into the medicine note for checking. Allergies and health notes are kept, and allergies show on the printed card. A restore point is saved before importing, so a mistaken import can be undone.',undoImport:'Undo last import',restoreHint:'Pre-import restore point (this device only):',restoreConfirm:'Restore the data from before the last import? Current data becomes the new restore point, so you can switch back.',allergy:'Allergies (entered by user)',importTooBig:'Import failed: file too large (5 MB limit). Nothing was changed.',
+ importOk:'Import successful.',importFail:'Import failed: wrong file format. Nothing was changed.',importConfirm:'Importing replaces all current data. Continue?',importCareMate:'Import CareMate backup',importCareMateHint:'After entering medicines in CareMate, export its backup and import it here instead of typing everything again. Stock counts are not carried over (they go stale); expiry date and pharmacy are written into the medicine note for checking. Allergies and health notes are kept, and allergies show on the printed card. A restore point is saved before importing, so a mistaken import can be undone.',undoImport:'Undo last import',restoreHint:'Pre-import restore point (this device only):',restoreConfirm:'Restore the data from before the last import? Current data becomes the new restore point, so you can switch back.',allergy:'Allergies (entered by user)',importTooBig:'Import failed: file too large (5 MB limit). Nothing was changed.',encExport:'Export encrypted backup (password)',encPassword:'Backup password (at least 8 characters)',encHint:'An encrypted backup locks the file with your password (AES-GCM), so anyone who gets the file cannot read it. The password is never stored or uploaded; if you forget it, the file cannot be opened and we cannot recover it. To import an encrypted backup, type the password below first. Encrypted backups work between CareMate and Elder Med Card.',encTooShort:'Password too short: at least 8 characters. A short sentence you remember works well.',encNeedPassword:'This is an encrypted backup: type the password in the backup section first, then import again.',encWrong:'Import failed: wrong password or damaged file. Nothing was changed.',encNoCrypto:'This browser cannot encrypt here (needs https or a local file). Use a plain backup and keep it safe.',encDone:'Encrypted backup exported. Remember the password and do not store it with the file.',
  reminderOn:'Page reminders (notification + sound while page is open)',reminderSound:'Play a sound with reminders',
  notifDenied:'Notifications were not allowed. A large banner (and sound, if on) will still show while this page is open.',
  demoBtn:'Try with demo data',demoNote:'Demo data is only an example, not medical advice. Clear it any time with one tap.',
@@ -439,7 +439,7 @@ function buildICS(state,elderId,now){
   now=now||new Date();
   const elder=state.elders.find(e=>e.id===elderId);
   const stamp=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+pad(now.getUTCSeconds())+'Z';
-  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ElderMedicationCard//v1.2.0//ZH','CALSCALE:GREGORIAN'];
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ElderMedicationCard//v1.3.0//ZH','CALSCALE:GREGORIAN'];
   const mealTxt={before:'飯前',after:'飯後',with:'跟餐',any:''};
   state.meds.filter(m=>m.elderId===elderId&&m.active!==false).forEach(m=>{
     const days=(m.days&&m.days.length?m.days:[0,1,2,3,4,5,6]).slice().sort();
@@ -494,6 +494,44 @@ function exportData(state){
   copy.exportedAt=new Date().toISOString();copy.app='ElderMedicationCard';copy.version=1;
   return copy;
 }
+/* Encrypted backup (shared format with the sister app): AES-GCM-256 + PBKDF2-SHA256.
+   Password is never stored or uploaded; forgetting it means the file cannot be opened. */
+const ENC_FORMAT='hk-care-encrypted-backup';
+function isEncryptedBackup(o){return !!(o&&typeof o==='object'&&o.format===ENC_FORMAT);}
+function b64encode(bytes){let s='';for(let i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return btoa(s);}
+function b64decode(str){const s=atob(String(str||''));const out=new Uint8Array(s.length);
+  for(let i=0;i<s.length;i++)out[i]=s.charCodeAt(i);return out;}
+function subtleCrypto(){const c=(typeof crypto!=='undefined')?crypto:null;
+  if(!c||!c.subtle)throw new Error('no-webcrypto');return c;}
+async function deriveBackupKey(password,salt,iterations){
+  const c=subtleCrypto();
+  const base=await c.subtle.importKey('raw',new TextEncoder().encode(String(password)),'PBKDF2',false,['deriveKey']);
+  return c.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:iterations,hash:'SHA-256'},
+    base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+async function encryptBackup(obj,password){
+  if(!password||String(password).length<8)throw new Error('password-too-short');
+  const c=subtleCrypto();
+  const salt=c.getRandomValues(new Uint8Array(16));
+  const iv=c.getRandomValues(new Uint8Array(12));
+  const iterations=210000;
+  const key=await deriveBackupKey(password,salt,iterations);
+  const plain=new TextEncoder().encode(JSON.stringify(obj));
+  const cipher=new Uint8Array(await c.subtle.encrypt({name:'AES-GCM',iv:iv},key,plain));
+  return {format:ENC_FORMAT,version:1,kdf:'PBKDF2-SHA256',iterations:iterations,
+    cipher:'AES-GCM-256',salt:b64encode(salt),iv:b64encode(iv),data:b64encode(cipher),
+    exportedAt:new Date().toISOString()};}
+async function decryptBackup(env,password){
+  if(!isEncryptedBackup(env))throw new Error('not-encrypted');
+  if(env.version!==1||env.kdf!=='PBKDF2-SHA256'||env.cipher!=='AES-GCM-256')throw new Error('bad-envelope');
+  const iterations=Number(env.iterations);
+  if(!Number.isInteger(iterations)||iterations<100000||iterations>2000000)throw new Error('bad-iterations');
+  if(!password)throw new Error('password-required');
+  const c=subtleCrypto();
+  const key=await deriveBackupKey(password,b64decode(env.salt),iterations);
+  let plain;
+  try{plain=await c.subtle.decrypt({name:'AES-GCM',iv:b64decode(env.iv)},key,b64decode(env.data));}
+  catch(e){throw new Error('wrong-password-or-damaged');}
+  return JSON.parse(new TextDecoder().decode(plain));}
 function sanitizeTaken(t){
   const out={};
   if(!t||typeof t!=='object'||Array.isArray(t))return out;
@@ -599,7 +637,7 @@ function demoState(){
   return s;
 }
 if(typeof module!=='undefined'&&module.exports){
-  module.exports={I18N,TEMPLATES,defaultState,medsForDate,nextAppointment,daysUntil,buildICS,buildVisitReport,exportData,validateImport,importCareMate,sanitizeTaken,makeRestorePoint,restorePointState,demoState,dateKey};
+  module.exports={I18N,TEMPLATES,defaultState,medsForDate,nextAppointment,daysUntil,buildICS,buildVisitReport,exportData,validateImport,importCareMate,sanitizeTaken,makeRestorePoint,restorePointState,demoState,dateKey,isEncryptedBackup,encryptBackup,decryptBackup};
 }
 </script>
 <script id="ui">
@@ -824,7 +862,11 @@ function renderAdvanced(){
     '<button type="button" id="importCareMateBtn">'+esc(t('importCareMate'))+'</button>'+
     '<input type="file" id="importCareMateFile" accept="application/json,.json" class="sr-only" aria-label="'+esc(t('importCareMate'))+'">'+
     '<button type="button" id="exportIcsBtn" class="accent">'+esc(t('exportIcs'))+'</button></div>'+
-    '<p>'+esc(t('importCareMateHint'))+'</p>'+restorePointHtml()+
+    '<p>'+esc(t('importCareMateHint'))+'</p>'+
+    '<h3 style="margin-top:26px">'+esc(t('encExport'))+'</h3><p>'+esc(t('encHint'))+'</p>'+
+    '<label for="encPassword">'+esc(t('encPassword'))+'</label>'+
+    '<input type="password" id="encPassword" autocomplete="new-password" style="display:block;width:100%;max-width:420px;min-height:56px;font-size:1.1rem;margin:8px 0 14px;padding:10px 14px">'+
+    '<div class="form-actions"><button type="button" id="exportEncBtn" class="primary">'+esc(t('encExport'))+'</button></div>'+restorePointHtml()+
     '<div style="margin-top:22px"><label><input type="checkbox" id="reminderOn" style="width:auto;min-height:auto;transform:scale(1.6);margin-right:12px"'+(state.reminder.enabled?' checked':'')+'>'+esc(t('reminderOn'))+'</label>'+
     '<label><input type="checkbox" id="reminderSound" style="width:auto;min-height:auto;transform:scale(1.6);margin-right:12px"'+(state.reminder.sound?' checked':'')+'>'+esc(t('reminderSound'))+'</label></div>'+
     '<div class="form-actions"><button type="button" id="printA4Btn2">'+esc(t('printA4'))+'</button>'+
@@ -920,14 +962,26 @@ function bindAdvanced(){
 
   const ej=$('#exportJsonBtn');if(ej)ej.onclick=()=>download('elder-medication-backup-'+dateKey(new Date())+'.json',
     JSON.stringify(exportData(state),null,2),'application/json');
+  const ee=$('#exportEncBtn');if(ee)ee.onclick=async()=>{
+    const pwEl=$('#encPassword');const pw=pwEl?pwEl.value:'';
+    if(!pw||pw.length<8){alert(t('encTooShort'));if(pwEl)pwEl.focus();return;}
+    try{const env=await encryptBackup(exportData(state),pw);
+      download('elder-medication-encrypted-backup-'+dateKey(new Date())+'.json',JSON.stringify(env,null,2),'application/json');
+      if(pwEl)pwEl.value='';announce(t('encDone'));}
+    catch(err){alert(t('encNoCrypto'));}};
   const ei=$('#exportIcsBtn');if(ei)ei.onclick=()=>download('elder-medication-'+dateKey(new Date())+'.ics',
     buildICS(state,cur),'text/calendar;charset=utf-8');
   const doImport=(file,fn)=>{
     if(!file)return;
     file.onchange=()=>{const f=file.files[0];if(!f)return;
       if(f.size>5*1024*1024){alert(t('importTooBig'));file.value='';return;}
-      f.text().then(txt=>{
+      f.text().then(async txt=>{
         let obj;try{obj=JSON.parse(txt);}catch(err){alert(t('importFail'));return;}
+        if(isEncryptedBackup(obj)){
+          const pwEl=$('#encPassword');const pw=pwEl?pwEl.value:'';
+          if(!pw){alert(t('encNeedPassword'));if(pwEl)pwEl.focus();return;}
+          try{obj=await decryptBackup(obj,pw);if(pwEl)pwEl.value='';}
+          catch(err){alert(err&&err.message==='no-webcrypto'?t('encNoCrypto'):t('encWrong'));return;}}
         if(!confirm(t('importConfirm')))return;
         try{const imported=fn(obj);
           try{localStorage.setItem(STORE_KEY+'.restore',JSON.stringify(makeRestorePoint(state)));}catch(e){}
@@ -1060,7 +1114,7 @@ window.__EMC__={getState:()=>state,medsForDate,nextAppointment,buildICS,buildVis
 <!-- update-check:start -->
 <script>
 (function(){try{
-var CUR="1.2.0",REPO="matthewksc1219/elder-care-card",REMOTE=0;
+var CUR="1.3.0",REPO="matthewksc1219/elder-care-card",REMOTE=0;
 var K="uc2_"+REPO.replace(/\W/g,"_");
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(K+k);localStorage.setItem(K+k,v)}catch(e){return null}}
 function lang(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/lang|locale|language/i.test(k)){var v=localStorage.getItem(k)||"";if(/en/i.test(v))return"en";if(/hans|zh-cn|sc/i.test(v))return"zh-Hans";if(/hant|zh/i.test(v))return"zh-Hant"}}}catch(e){}
